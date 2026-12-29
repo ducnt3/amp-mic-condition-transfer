@@ -1,0 +1,12 @@
+[primary] fold 0 done n_test=15456 8.4s
+[primary] fold 1 done n_test=15456 8.9s
+[primary] fold 2 done n_test=15456 10.8s
+[primary] fold 3 done n_test=15455 11.1s
+[primary] fold 4 done n_test=15455 11.5s
+{
+ "mode": "confirmatory_primary",
+ "n_rows": 77278,
+ "n_groups": 68884,
+ "n_peptides": 14880,
+ "runtime_seconds": 100.18
+}

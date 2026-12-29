@@ -1,0 +1,96 @@
+{
+ "embedding_file_sha256": "82639607c15447b69e069480d8e69717b2db3356db065739b3d1e9808aad7fc6",
+ "mode": "posthoc_esm_models",
+ "model": "facebook/esm2_t6_8M_UR50D",
+ "n_features_blind": 379,
+ "n_features_cond": 428,
+ "n_groups": 68884,
+ "n_pairs": 5321,
+ "n_rows": 77278,
+ "predictions_sha256": "c5b4833beeed79ae64a7c4ee92e4d50d9abe9605277553435d28947b06dff4b8",
+ "runtime_seconds": 183.2,
+ "splits": {
+  "primary": {
+   "M1_esm_alphas": [
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0
+   ],
+   "M1_esm_mae": 1.5721425221998726,
+   "M2_esm_alphas": [
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0
+   ],
+   "M2_esm_concordance": 0.5912732784755306,
+   "M2_esm_mae": 1.5635012527460332,
+   "M2_esm_n_evaluable": 4618,
+   "bootstrap": {
+    "M2_concordance": {
+     "ci_hi": 0.609654132979607,
+     "ci_lo": 0.5720609298884148,
+     "n_draws": 2000,
+     "n_evaluable": 4618,
+     "n_obs_tied": 703,
+     "n_pred_tied_among_evaluable": 331,
+     "observed": 0.5912732784755306,
+     "p_one_sided": 0.0004997501249375312
+    },
+    "delta_mae": {
+     "ci_hi": 0.010074804880027507,
+     "ci_lo": 0.007154222781250242,
+     "n_draws": 2000,
+     "observed": 0.008641269453839362,
+     "p_one_sided": 0.0004997501249375312
+    }
+   },
+   "delta_mae_M1_minus_M2": 0.008641269453839362,
+   "seconds": 88.9
+  },
+  "secondary": {
+   "M1_esm_alphas": [
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0
+   ],
+   "M1_esm_mae": 1.5964403606328472,
+   "M2_esm_alphas": [
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0
+   ],
+   "M2_esm_concordance": 0.5858596795149416,
+   "M2_esm_mae": 1.58865045256891,
+   "M2_esm_n_evaluable": 4618,
+   "bootstrap": {
+    "M2_concordance": {
+     "ci_hi": 0.6039747013111255,
+     "ci_lo": 0.5673691651510158,
+     "n_draws": 2000,
+     "n_evaluable": 4618,
+     "n_obs_tied": 703,
+     "n_pred_tied_among_evaluable": 331,
+     "observed": 0.5858596795149416,
+     "p_one_sided": 0.0004997501249375312
+    },
+    "delta_mae": {
+     "ci_hi": 0.009303592311257441,
+     "ci_lo": 0.006229155010037723,
+     "n_draws": 2000,
+     "observed": 0.007789908063937201,
+     "p_one_sided": 0.0004997501249375312
+    }
+   },
+   "delta_mae_M1_minus_M2": 0.007789908063937201,
+   "seconds": 87.8
+  }
+ }
+}

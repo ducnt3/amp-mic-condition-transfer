@@ -1,0 +1,13 @@
+{
+ "n_rows": 77278,
+ "n_groups": 68884,
+ "n_pairs": 5321,
+ "observed": {
+  "M1_mae": 1.6664193417613546,
+  "M2_mae": 1.6578980026422656,
+  "delta_mae": 0.008521339119089033,
+  "M2_concordance": 0.5393027284538762,
+  "M2_n_evaluable": 4618
+ },
+ "runtime_seconds": 128.9
+}

@@ -1,0 +1,263 @@
+{
+ "bootstrap": {
+  "concordance_M2_vs_chance": {
+   "ci_hi": 0.15655933571675698,
+   "ci_lo": 0.06217902599186364,
+   "n_draws": 2000,
+   "observed": 0.10941176470588232,
+   "p_one_sided": 0.0004997501249375312
+  },
+  "delta_mae": {
+   "ci_hi": 0.012376620550037087,
+   "ci_lo": 0.005999757182321719,
+   "n_draws": 2000,
+   "observed": 0.009199646983011567,
+   "p_one_sided": 0.0004997501249375312
+  },
+  "draws": 2000,
+  "models": {
+   "M0": {
+    "concordance": {
+     "ci_hi": 0.5,
+     "ci_lo": 0.5,
+     "n_draws": 2000,
+     "n_evaluable": 1275,
+     "n_obs_tied": 235,
+     "n_pred_tied_among_evaluable": 1275,
+     "observed": 0.5,
+     "p_one_sided": 1.0
+    },
+    "mae": {
+     "ci_hi": 1.9415901042900523,
+     "ci_lo": 1.8928567847831521,
+     "n_draws": 2000,
+     "observed": 1.9170731562071985
+    }
+   },
+   "M1": {
+    "concordance": {
+     "ci_hi": 0.5,
+     "ci_lo": 0.5,
+     "n_draws": 2000,
+     "n_evaluable": 1275,
+     "n_obs_tied": 235,
+     "n_pred_tied_among_evaluable": 1275,
+     "observed": 0.5,
+     "p_one_sided": 1.0
+    },
+    "mae": {
+     "ci_hi": 1.7608963504204043,
+     "ci_lo": 1.717108281901791,
+     "n_draws": 2000,
+     "observed": 1.7385718188923458
+    }
+   },
+   "M2": {
+    "concordance": {
+     "ci_hi": 0.656559335716757,
+     "ci_lo": 0.5621790259918636,
+     "n_draws": 2000,
+     "n_evaluable": 1275,
+     "n_obs_tied": 235,
+     "n_pred_tied_among_evaluable": 78,
+     "observed": 0.6094117647058823,
+     "p_one_sided": 0.0004997501249375312
+    },
+    "mae": {
+     "ci_hi": 1.7516188426191237,
+     "ci_lo": 1.7081455812388657,
+     "n_draws": 2000,
+     "observed": 1.7293721719093342
+    }
+   }
+  },
+  "n_groups": 17221,
+  "n_pairs": 1510,
+  "n_pairs_evaluable": 1275,
+  "n_rows": 19326,
+  "pred_tie_tol_log2": 1e-09,
+  "seed": 20261229,
+  "tie_rule": "observed ties excluded; predicted ties count 0.5"
+ },
+ "concordance_M2_vs_chance": 0.10941176470588232,
+ "delta_mae": 0.009199646983011567,
+ "dev_definition": "development partition: 20% of exact-point peptide-strain groups (dev_partition seed 20261230), re-split into 4 group folds (seed 20261229); confirmatory pool groups excluded",
+ "folds": [
+  {
+   "M0_mean": 3.0156001299296014,
+   "M1": {
+    "alpha": 1000.0,
+    "alpha_cv_mse": [
+     5.075710733657306,
+     5.07559355764052,
+     5.07448460426127,
+     5.066376171953047,
+     5.0182755745221375,
+     5.080183845874771
+    ],
+    "mode": "blind",
+    "n_features": 59,
+    "n_test": 4831,
+    "n_train": 14495
+   },
+   "M2": {
+    "alpha": 1000.0,
+    "alpha_cv_mse": [
+     5.0429855349746875,
+     5.0428609739429815,
+     5.041677389850266,
+     5.032800765108596,
+     4.980319952552753,
+     5.038354245108993
+    ],
+    "mode": "cond",
+    "n_features": 108,
+    "n_test": 4831,
+    "n_train": 14495
+   },
+   "fold": 0,
+   "n_test": 4831,
+   "n_train": 14495
+  },
+  {
+   "M0_mean": 3.0324811169076535,
+   "M1": {
+    "alpha": 1000.0,
+    "alpha_cv_mse": [
+     5.108553549159252,
+     5.108275514609185,
+     5.105933900535676,
+     5.0982427915189605,
+     5.06175228034906,
+     5.145981480707414
+    ],
+    "mode": "blind",
+    "n_features": 59,
+    "n_test": 4831,
+    "n_train": 14495
+   },
+   "M2": {
+    "alpha": 1000.0,
+    "alpha_cv_mse": [
+     5.0736510187230754,
+     5.073338027100358,
+     5.070681232623221,
+     5.061109732478104,
+     5.020052360712141,
+     5.106087503108699
+    ],
+    "mode": "cond",
+    "n_features": 108,
+    "n_test": 4831,
+    "n_train": 14495
+   },
+   "fold": 1,
+   "n_test": 4831,
+   "n_train": 14495
+  },
+  {
+   "M0_mean": 3.0006107699354487,
+   "M1": {
+    "alpha": 1000.0,
+    "alpha_cv_mse": [
+     5.146190618000358,
+     5.146067335228599,
+     5.144910034748904,
+     5.136926029104257,
+     5.088313324728704,
+     5.146501802845609
+    ],
+    "mode": "blind",
+    "n_features": 59,
+    "n_test": 4830,
+    "n_train": 14496
+   },
+   "M2": {
+    "alpha": 1000.0,
+    "alpha_cv_mse": [
+     5.11431666373912,
+     5.114184975765156,
+     5.112939785867172,
+     5.103940032348929,
+     5.049468128822565,
+     5.102851319879737
+    ],
+    "mode": "cond",
+    "n_features": 108,
+    "n_test": 4830,
+    "n_train": 14496
+   },
+   "fold": 2,
+   "n_test": 4830,
+   "n_train": 14496
+  },
+  {
+   "M0_mean": 3.025410925370069,
+   "M1": {
+    "alpha": 1000.0,
+    "alpha_cv_mse": [
+     5.135608959093337,
+     5.135443490848973,
+     5.133994313845517,
+     5.1272248054252,
+     5.085582022491176,
+     5.161145500274884
+    ],
+    "mode": "blind",
+    "n_features": 59,
+    "n_test": 4834,
+    "n_train": 14492
+   },
+   "M2": {
+    "alpha": 1000.0,
+    "alpha_cv_mse": [
+     5.102909843869232,
+     5.10273894730806,
+     5.101224621995667,
+     5.093371064682634,
+     5.045646912009622,
+     5.118282064470402
+    ],
+    "mode": "cond",
+    "n_features": 108,
+    "n_test": 4834,
+    "n_train": 14492
+   },
+   "fold": 3,
+   "n_test": 4834,
+   "n_train": 14492
+  }
+ ],
+ "generated": "2026-12-29T18:41:57+0700",
+ "git_commit": "3891087dbabe773f571693e5e01ae6ef0ee37629",
+ "mode": "dev_pilot",
+ "models": {
+  "M0": {
+   "concordance": 0.5,
+   "mae": 1.9170731562071985,
+   "n_pairs_evaluable": 1275
+  },
+  "M1": {
+   "concordance": 0.5,
+   "mae": 1.7385718188923458,
+   "n_pairs_evaluable": 1275
+  },
+  "M2": {
+   "concordance": 0.6094117647058823,
+   "mae": 1.7293721719093342,
+   "n_pairs_evaluable": 1275
+  }
+ },
+ "n_contrast_pairs": 1510,
+ "n_dev_rows": 19326,
+ "n_groups": 17221,
+ "n_rows": 19326,
+ "pilot_folds": 4,
+ "platform": "macOS-27.2.1-arm64-arm-64bit",
+ "predictions_sha256": "ea3f5c4a6c9843ae0aa03f2001cdf4162ddfcc0ca3e9786736122374f846973d",
+ "python": "3.12.10",
+ "runtime_seconds": 4.52,
+ "seed": 20261229,
+ "snapshot_manifest_sha256": "eed694dde53f32050cff55dfe767b000d8828de3186b0884603d6511b778b37d",
+ "vocab_sha256": "880d833360a8a9a12b459e0f3d7e8473f5e7316a711f43d30331c6127c6e535f"
+}

@@ -1,0 +1,3 @@
+Code in this repository (src/, scripts/, tests/) is released under the MIT License.
+Derived results, summary tables and figures in results/ and data/derived/ are released under the Creative Commons Attribution 4.0 International License (CC BY 4.0), with attribution to DBAASP (Pirtskhalava et al., Nucleic Acids Research 2021 and DBAASP v4) for the underlying activity records.
+Raw DBAASP v4 records are not redistributed in this repository; they are available from https://dbaasp.org under DBAASP's attribution terms.

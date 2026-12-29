@@ -1,0 +1,31 @@
+[project]
+name = "amp-mic-condition-transfer"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "lab-core",
+  "numpy>=2.1,<3",
+  "pandas>=2.2,<3",
+  "pyarrow>=18",
+  "scikit-learn>=1.5,<2",
+  "rdkit>=2024.3",
+  "torch>=2.15.0",
+  "transformers>=5.23.0",
+]
+
+[project.optional-dependencies]
+gpu = ["lab-core[gpu]"]
+
+[dependency-groups]
+dev = ["pytest>=8.3", "ruff>=0.8"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+lab-core = { path = "../lab-core", editable = true }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["gpu: requires CUDA GPU and model weights"]
+addopts = "-m 'not gpu'"

@@ -1,0 +1,122 @@
+{
+ "additive_condition_ceiling": {
+  "M1_mae": 1.7385718188923458,
+  "all_rows": {
+   "M1_mae": 1.7385718188923458,
+   "M2_mae": 1.7293721719093342,
+   "ceiling_delta_mae": 0.003241249540665958,
+   "ceiling_mae": 1.7353305693516798,
+   "delta_mae_M1_M2": 0.009199646983011567,
+   "n_rows": 19326
+  },
+  "ceiling_concordance": 0.6603921568627451,
+  "ceiling_delta_mae": 0.003241249540665958,
+  "ceiling_mae": 1.7353305693516798,
+  "m1_within_residual_oob_r2": 0.011056967402829798,
+  "multi_row_groups": {
+   "M1_mae": 1.6859231713311567,
+   "M2_mae": 1.649742367215786,
+   "ceiling_delta_mae": 0.018516224836805373,
+   "ceiling_mae": 1.6674069464943513,
+   "delta_mae_M1_M2": 0.03618080411537061,
+   "n_rows": 3383
+  }
+ },
+ "condition_between_model": {
+  "n_groups": 17221,
+  "oob_r2_between": 0.025976589692805474
+ },
+ "condition_within_model": {
+  "alphas": [
+   1000.0,
+   1000.0,
+   1000.0,
+   1000.0
+  ],
+  "n_condition_features": 49,
+  "oob_r2_within": 0.011056967402829798
+ },
+ "dev_pipeline": {
+  "M0_mae": 1.9170731562071985,
+  "M1_mae": 1.7385718188923458,
+  "M2_concordance": 0.6094117647058823,
+  "M2_mae": 1.7293721719093342,
+  "delta_mae_M1_M2": 0.009199646983011567,
+  "folds": [
+   {
+    "M1_alpha": 1000.0,
+    "M2_alpha": 1000.0,
+    "fold": 0,
+    "n_test": 4831,
+    "n_train": 14495
+   },
+   {
+    "M1_alpha": 1000.0,
+    "M2_alpha": 1000.0,
+    "fold": 1,
+    "n_test": 4831,
+    "n_train": 14495
+   },
+   {
+    "M1_alpha": 1000.0,
+    "M2_alpha": 1000.0,
+    "fold": 2,
+    "n_test": 4830,
+    "n_train": 14496
+   },
+   {
+    "M1_alpha": 1000.0,
+    "M2_alpha": 1000.0,
+    "fold": 3,
+    "n_test": 4834,
+    "n_train": 14492
+   }
+  ],
+  "n_pairs_evaluable": 1275
+ },
+ "n_dev_groups": 17221,
+ "n_dev_rows": 19326,
+ "permutation_null": {
+  "concordance": {
+   "mean": 0.4992699570236231,
+   "p_empirical": 0.01639344262295082,
+   "q95": 0.5356434186004199,
+   "sd": 0.02036731193415907
+  },
+  "delta_mae": {
+   "mean": 0.006269030303991711,
+   "p_empirical": 0.01639344262295082,
+   "q95": 0.007036769108237517,
+   "sd": 0.0005028216552525462
+  },
+  "n_permutations": 60,
+  "observed": {
+   "concordance": 0.6094117647058823,
+   "delta_mae": 0.009199646983011567
+  }
+ },
+ "runtime_seconds": 202.1,
+ "study_boundary": {
+  "M1_mae": 1.7385718188923458,
+  "M1_plus_study_concordance": 0.528235294117647,
+  "M1_plus_study_te_mae": 1.5760953832532114,
+  "delta_mae_M1_minus_M1study": 0.1624764356391344,
+  "note": "study_id = PubMed id(s) of the record articles indexed by the activity's reference field; train-only smoothed target encoding (k=10) added to M1 features; alpha inherited from M1 fold.",
+  "study_only_mae": 1.6788124548903673
+ },
+ "target_encoding_diagnostic": {
+  "naive_M1_mae": 1.6125370200777298,
+  "naive_minus_nested": -0.126034798814616,
+  "nested_M1_mae": 1.7385718188923458
+ },
+ "variance": {
+  "n_multi_groups": 1278,
+  "n_rows_in_multi_groups": 3383,
+  "sd_between": 2.4366779760110635,
+  "sd_total": 2.4844152627597498,
+  "sd_within": 0.48468509266968784,
+  "share_between": 0.9619398103813753,
+  "share_within": 0.03806018961862466,
+  "within_share_multi_groups": 0.2584824151946103
+ }
+}

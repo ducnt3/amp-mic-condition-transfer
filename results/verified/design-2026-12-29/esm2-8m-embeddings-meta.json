@@ -1,0 +1,13 @@
+{
+ "embedding_dim": 320,
+ "file": "data/cache/esm2_8m_peptide_embeddings.parquet",
+ "file_sha256": "82639607c15447b69e069480d8e69717b2db3356db065739b3d1e9808aad7fc6",
+ "model": "facebook/esm2_t6_8M_UR50D",
+ "n_peptides": 15459,
+ "n_rows": 15459,
+ "pooling": "mean over non-special non-pad tokens",
+ "runtime_seconds": 10.4,
+ "sanitization": "characters outside ESM alphabet -> X; empty -> X",
+ "torch": "2.15.0",
+ "transformers": "5.23.0"
+}

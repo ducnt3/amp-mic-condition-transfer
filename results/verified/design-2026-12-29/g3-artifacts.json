@@ -1,0 +1,147 @@
+{
+ "features": {
+  "medium": {
+   "missing": 1434,
+   "n_raw_levels_present": 114,
+   "n_vocab_levels": 25,
+   "present": 95170,
+   "rows": 96604,
+   "rows_in_vocab": 92994,
+   "rows_other_rare": 2176
+  },
+  "numeric": {
+   "cfu_log10": {
+    "max": 8.397940008672037,
+    "median": 5.698970004336019,
+    "min": 2.3010299956639813,
+    "missing_or_unparseable": 17694,
+    "parsed": 78910,
+    "rows": 96604
+   },
+   "ionic": {
+    "max": 1500.0,
+    "median": 100.0,
+    "min": 0.001,
+    "missing_or_unparseable": 93133,
+    "parsed": 3471,
+    "rows": 96604
+   },
+   "ph": {
+    "max": 12.0,
+    "median": 6.0,
+    "min": 1.0,
+    "missing_or_unparseable": 95735,
+    "parsed": 869,
+    "rows": 96604
+   }
+  },
+  "peptide_descriptors": {
+   "cterm_counts": {
+    "ALA(P)": 103,
+    "AMD": 51874,
+    "C12H25-NH2": 66,
+    "C14H29-NH2": 56,
+    "CH3OH": 92,
+    "EN": 148,
+    "FREE": 43344,
+    "PEA": 113,
+    "PHEOL": 78,
+    "VALOL": 191
+   },
+   "missing_by_descriptor": {
+    "pep_aromatic_fraction": 93,
+    "pep_gravy": 93,
+    "pep_hydrophobic_fraction": 93,
+    "pep_length": 0,
+    "pep_mw": 2,
+    "pep_net_charge_ph7": 93,
+    "pep_pi": 93
+   },
+   "nonstandard_letter_peptides": 2559,
+   "nterm_counts": {
+    "4ME-GUAN": 216,
+    "6-ME-C8": 186,
+    "ACT": 4170,
+    "C10": 706,
+    "C12": 1016,
+    "C14": 881,
+    "C16": 1239,
+    "C18": 243,
+    "C8": 878,
+    "FREE": 83117
+   },
+   "unique_peptides": 15459
+  },
+  "salt": {
+   "missing": 90872,
+   "n_raw_levels_present": 373,
+   "n_vocab_levels": 14,
+   "present": 5732,
+   "rows": 96604,
+   "rows_in_vocab": 3942,
+   "rows_other_rare": 1790
+  },
+  "species": {
+   "missing": 0,
+   "n_raw_levels_present": 732,
+   "n_vocab_levels": 50,
+   "present": 96604,
+   "rows": 96604,
+   "rows_in_vocab": 87902,
+   "rows_other_rare": 8702
+  }
+ },
+ "reconciliation": {
+  "exact_point_contrast_pairs": {
+   "computed": 6831,
+   "kill_test": 6831,
+   "match": true
+  },
+  "exact_point_pairs_with_group": {
+   "computed": 2411,
+   "kill_test": 2411,
+   "match": true
+  },
+  "exact_point_rows": {
+   "computed": 96604,
+   "kill_test": 96604,
+   "match": true
+  },
+  "group_key_nunique": 86105,
+  "groups_ge2_exact": {
+   "computed": 6486,
+   "kill_test": 6486,
+   "match": true
+  },
+  "parsed_mic_rows": {
+   "computed": 133456,
+   "kill_test": 133456,
+   "match": true
+  },
+  "peptide_key_nunique": 15459,
+  "species_nunique": 732,
+  "strain_key_nunique": 5172,
+  "study_id_nonunknown": 96576,
+  "study_id_unknown_share": 0.0002898430706803031
+ },
+ "splits": {
+  "confirmatory_pool": {
+   "contrast_pairs": 5321,
+   "groups": 68884,
+   "multi_row_groups": 5208,
+   "peptides": 14880,
+   "rows": 77278,
+   "rows_in_multi_row_groups": 13602,
+   "species": 692
+  },
+  "dev": {
+   "contrast_pairs": 1510,
+   "groups": 17221,
+   "multi_row_groups": 1278,
+   "rows": 19326,
+   "rows_in_multi_row_groups": 3383
+  }
+ },
+ "vocab_sha256": "880d833360a8a9a12b459e0f3d7e8473f5e7316a711f43d30331c6127c6e535f",
+ "vocabulary_rebuild_matches_file": true
+}

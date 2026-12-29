@@ -1,0 +1,154 @@
+{
+ "H1_descriptive_confirmatory_pool": {
+  "band_ci95": [
+   0.03632598959161962,
+   0.05514125723808483
+  ],
+  "band_moves": 243,
+  "draws": 2000,
+  "frac_band_moves": 0.04566810749859049,
+  "frac_ge1_twofold": 0.767336966735576,
+  "frac_ge2_fourfold": 0.4117647058823529,
+  "ge1_ci95": [
+   0.7507851777544131,
+   0.7839412906141873
+  ],
+  "ge2_ci95": [
+   0.3928690626597915,
+   0.4297646755021612
+  ],
+  "median_abs_log2": 1.0,
+  "n_ge1_twofold": 4083,
+  "n_ge2_fourfold": 2191,
+  "n_groups": 68884,
+  "n_pairs": 5321,
+  "n_pairs_with_band_evaluable": 5321,
+  "n_rows": 77278,
+  "seed": 20261229
+ },
+ "H1_descriptive_full_exact_point": {
+  "band_ci95": [
+   0.03823217318357726,
+   0.05760385477428233
+  ],
+  "band_moves": 324,
+  "draws": 2000,
+  "frac_band_moves": 0.04743083003952569,
+  "frac_ge1_twofold": 0.7643097643097643,
+  "frac_ge2_fourfold": 0.40652905870297174,
+  "ge1_ci95": [
+   0.7493543515108642,
+   0.7795225227144519
+  ],
+  "ge2_ci95": [
+   0.39069994454728907,
+   0.4222258157591129
+  ],
+  "median_abs_log2": 1.0,
+  "n_ge1_twofold": 5221,
+  "n_ge2_fourfold": 2777,
+  "n_groups": 86105,
+  "n_pairs": 6831,
+  "n_pairs_with_band_evaluable": 6831,
+  "n_rows": 96604,
+  "seed": 20261229
+ },
+ "S1_contrast_rows_delta_mae": {
+  "ci_hi": 0.036314507516014255,
+  "ci_lo": 0.02397984090618551,
+  "draws": 2000,
+  "n_groups": 5208,
+  "n_rows": 13602,
+  "observed": 0.02999961159147313,
+  "p_one_sided": 0.0004997501249375312,
+  "seed": 20261229
+ },
+ "S2_tie_excluded_concordance": {
+  "concordance": 0.5423372988103569,
+  "n_evaluable_observed_nontied": 4618,
+  "n_observed_ties": 703,
+  "n_pred_ties_among_evaluable": 331,
+  "n_scored": 4287,
+  "pred_tie_tol_log2": 1e-09
+ },
+ "S3_within_group_r2_multi_row": {
+  "R2_within_M1": 0.0,
+  "R2_within_M2": 0.03413142756403598,
+  "n_rows": 13602
+ },
+ "S4_additive_condition_reference": {
+  "all_rows": {
+   "ACR_mae": 1.6591941704594269,
+   "M1_mae": 1.6664193417613546,
+   "delta_mae_M1_minus_ACR": 0.007225171301927791,
+   "n_rows": 77278
+  },
+  "alphas_by_fold": [
+   1000.0,
+   1000.0,
+   1000.0,
+   1000.0,
+   10000.0
+  ],
+  "concordance": 0.634365526201819,
+  "multi_row_groups": {
+   "ACR_mae": 1.6301277995442878,
+   "M1_mae": 1.6711766738179512,
+   "delta_mae_M1_minus_ACR": 0.04104887427366344,
+   "n_rows": 13602
+  },
+  "n_condition_features": 49,
+  "n_pairs_evaluable": 4618,
+  "oob_r2_within": 0.08251760579270306
+ },
+ "S5_study_id_boundary": {
+  "M1_mae": 1.6664193417613546,
+  "M1_plus_study_concordance": 0.5376786487656995,
+  "M1_plus_study_mae": 1.4415412293818017,
+  "M1_plus_study_n_pairs_evaluable": 4618,
+  "delta_mae_M1_minus_M1study": 0.2248781123795529,
+  "note": "train-only smoothed study-ID target encoding (k=10) added to M1 features; alpha inherited from the M1 fold fit",
+  "study_only_mae": 1.5150560805884596
+ },
+ "S6_naive_te_diagnostic": {
+  "naive_M1_mae": 1.6080224401761825,
+  "naive_minus_nested": -0.05839690158517219,
+  "nested_M1_mae": 1.6664193417613546,
+  "note": "strain target encoding computed on all pool rows instead of train folds only; alpha inherited from M1"
+ },
+ "S8_permutation_null": {
+  "n_permutations": 200,
+  "note": "condition feature rows shuffled within peptide-strain group; per-fold M2 alpha fixed to the observed fit; empirical p is one-sided against the observed primary metric",
+  "null_concordance": {
+   "mean": 0.5004390428757037,
+   "p_empirical": 0.004975124378109453,
+   "q95": 0.5142161108705068,
+   "sd": 0.008738596479425941
+  },
+  "null_delta_mae": {
+   "mean": 0.0062418135391692905,
+   "p_empirical": 0.004975124378109453,
+   "q95": 0.006640657273350658,
+   "sd": 0.00022671058753611644
+  },
+  "seed": 20261231
+ },
+ "mode": "confirmatory_secondary_primary_split",
+ "n_groups": 68884,
+ "n_multi_row_groups": 5208,
+ "n_pairs": 5321,
+ "n_rows": 77278,
+ "n_rows_multi_row_groups": 13602,
+ "observed": {
+  "M1_mae": 1.6664193417613546,
+  "M2_concordance": 0.5393027284538762,
+  "M2_mae": 1.6578980026422656,
+  "M2_n_evaluable": 4618,
+  "delta_mae": 0.008521339119089033
+ },
+ "predictions_sha256": "a0cfcbbadd0e589c8d507302a4679ff6ec384f2c056a894fd1f9fff0dd922700",
+ "primary_dir": "results/runs/confirmatory-primary",
+ "primary_metrics_sha256": "f30a51ddf2b2bf01c9d6386814b867defc5612b5dd5e02009cbb524e6aed99ca",
+ "ready_sha256": "5013baf03d781fb7560b61f3fb1af50d03a0c61869561547add060fe9565422a",
+ "runtime_seconds": 128.9
+}

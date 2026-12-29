@@ -1,0 +1,24 @@
+{
+ "acr_all_mae": 1.6591941704594269,
+ "acr_concordance": {
+  "ci_hi": 0.6542305646183181,
+  "ci_lo": 0.6135233237633556,
+  "n_evaluable": 4618,
+  "n_obs_tied": 703,
+  "n_pred_tied_among_evaluable": 331,
+  "observed": 0.634365526201819,
+  "p_one_sided": 0.0004997501249375312
+ },
+ "acr_multi_mae": 1.6301277995442878,
+ "description": "post-H2 uncertainty for prespecified secondary S4 (ACR) on primary split",
+ "m1_multi_mae": 1.6711766738179512,
+ "multi_row_delta_mae": {
+  "ci_hi": 0.04717337534100173,
+  "ci_lo": 0.03510468886257711,
+  "n_groups": 5208,
+  "n_rows": 13602,
+  "observed": 0.04104887427366344,
+  "p_one_sided": 0.0004997501249375312
+ },
+ "runtime_seconds": 16.0
+}

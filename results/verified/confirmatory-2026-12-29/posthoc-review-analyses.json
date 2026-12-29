@@ -1,0 +1,49 @@
+{
+ "coverage_model": {
+  "description": "post-H2 exploratory: high-coverage fields (medium+cfu) model, and rows where medium and cfu are recorded",
+  "medium_cfu_only_model": {
+   "alphas_by_fold": [
+    1000.0,
+    1000.0,
+    1000.0,
+    100.0,
+    100.0
+   ],
+   "concordance": 0.5308575140753573,
+   "delta_mae_vs_M1": 0.007081586161568287,
+   "mae": 1.6593377555997864,
+   "n_features": 87,
+   "n_pairs_evaluable": 4618
+  },
+  "subset_medium_cfu_recorded": {
+   "M1_mae": 1.6206350883464224,
+   "M2_full_concordance": 0.5509537496733734,
+   "M2_full_mae": 1.6121315510294738,
+   "M2_full_n_evaluable": 3827,
+   "M2_medium_cfu_concordance": 0.540109746537758,
+   "M2_medium_cfu_mae": 1.6138861904294264,
+   "M2_medium_cfu_n_evaluable": 3827,
+   "delta_mae_full_vs_M1": 0.00850353731694864,
+   "delta_mae_medium_cfu_vs_M1": 0.006748897916996066,
+   "n_pairs": 4442,
+   "n_rows": 62836
+  }
+ },
+ "runtime_seconds": 19.3,
+ "study_boundary_bootstrap": {
+  "M1_mae": 1.6664193417613546,
+  "M1_plus_study_mae": 1.4415412293818017,
+  "bootstrap": {
+   "ci_hi": 0.23331220522132165,
+   "ci_lo": 0.21631913285043364,
+   "draws": 2000,
+   "n_groups": 68884,
+   "n_rows": 77278,
+   "observed": 0.2248781123795529,
+   "p_one_sided_vs_0": 0.0004997501249375312,
+   "seed": 20261229
+  },
+  "delta_mae_M1_minus_M1study": 0.2248781123795529,
+  "description": "post-H2 exploratory: study-ID boundary (M1 + train-only study TE, k=10, M1 fold alpha) with cluster bootstrap CI"
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "R1_condition_resolved_rows": {
+  "families": {
+   "esm": {
+    "aware_concordance": 0.5912732784755306,
+    "aware_mae": 1.5635012527460332,
+    "blind_mae": 1.5721425221998726,
+    "delta_mae_blind_minus_aware": 0.008641269453839362,
+    "n_evaluable": 4618
+   },
+   "hist": {
+    "aware_concordance": 0.6294932871372889,
+    "aware_mae": 1.43003689827392,
+    "blind_mae": 1.4603054772870538,
+    "delta_mae_blind_minus_aware": 0.030268579013133845,
+    "n_evaluable": 4618
+   },
+   "ridge": {
+    "aware_concordance": 0.5393027284538762,
+    "aware_mae": 1.6578980026422656,
+    "blind_mae": 1.6664193417613546,
+    "delta_mae_blind_minus_aware": 0.008521339119089033,
+    "n_evaluable": 4618
+   }
+  },
+  "model_mae": {
+   "M0": 1.924619656422726,
+   "M1_esm": 1.5721425221998726,
+   "M1_hist": 1.4603054772870538,
+   "M1_ridge": 1.6664193417613546,
+   "M2_esm": 1.5635012527460332,
+   "M2_hist": 1.43003689827392,
+   "M2_ridge": 1.6578980026422656
+  },
+  "ranking_by_mae": [
+   "M2_hist",
+   "M1_hist",
+   "M2_esm",
+   "M1_esm",
+   "M2_ridge",
+   "M1_ridge",
+   "M0"
+  ]
+ },
+ "R2_aggregated_group_mean_labels": {
+  "families": {
+   "esm": {
+    "aware_mae": 1.5455473017908206,
+    "blind_mae": 1.55007110514689,
+    "delta_mae_blind_minus_aware": 0.0045238033560695,
+    "note": "condition-aware predictions averaged within each peptide-strain group; target is the group mean log2 MIC"
+   },
+   "hist": {
+    "aware_mae": 1.4126684621081163,
+    "blind_mae": 1.4356366298168857,
+    "delta_mae_blind_minus_aware": 0.022968167708769416,
+    "note": "condition-aware predictions averaged within each peptide-strain group; target is the group mean log2 MIC"
+   },
+   "ridge": {
+    "aware_mae": 1.6417739577166126,
+    "blind_mae": 1.6467701759265008,
+    "delta_mae_blind_minus_aware": 0.004996218209888159,
+    "note": "condition-aware predictions averaged within each peptide-strain group; target is the group mean log2 MIC"
+   }
+  },
+  "model_mae_group_mean": {
+   "M0": 1.920296137124517,
+   "M1_esm": 1.55007110514689,
+   "M1_hist": 1.4356366298168857,
+   "M1_ridge": 1.6467701759265008,
+   "M2_esm": 1.5455473017908206,
+   "M2_hist": 1.4126684621081163,
+   "M2_ridge": 1.6417739577166126
+  },
+  "n_groups": 68884,
+  "n_multi_row_groups": 5208,
+  "ranking_by_mae": [
+   "M2_hist",
+   "M1_hist",
+   "M2_esm",
+   "M1_esm",
+   "M2_ridge",
+   "M1_ridge",
+   "M0"
+  ]
+ },
+ "R3_standard_condition_filtered": {
+  "H1_pair_shift": {
+   "frac_ge1_twofold": 0.6884272997032641,
+   "frac_ge2_fourfold": 0.3916913946587537,
+   "n_pairs_observed_nontied": 297
+  },
+  "filter": "medium in {mhb, camhb} AND cfu in [1e5, 1e6] AND salt empty AND pH missing",
+  "full_trained_models_on_filtered_subset": {
+   "families": {
+    "esm": {
+     "aware_concordance": 0.5925925925925926,
+     "aware_mae": 1.5038086339744385,
+     "blind_mae": 1.5059521655977568,
+     "delta_mae_blind_minus_aware": 0.002143531623318262,
+     "n_evaluable": 297
+    },
+    "hist": {
+     "aware_concordance": 0.5269360269360269,
+     "aware_mae": 1.4032890330314958,
+     "blind_mae": 1.403121598426377,
+     "delta_mae_blind_minus_aware": -0.00016743460511881025,
+     "n_evaluable": 297
+    },
+    "ridge": {
+     "aware_concordance": 0.5656565656565656,
+     "aware_mae": 1.6292209606493306,
+     "blind_mae": 1.6309423628114927,
+     "delta_mae_blind_minus_aware": 0.0017214021621621,
+     "n_evaluable": 297
+    }
+   },
+   "model_mae": {
+    "M0": 1.808659799855571,
+    "M1_esm": 1.5059521655977568,
+    "M1_hist": 1.403121598426377,
+    "M1_ridge": 1.6309423628114927,
+    "M2_esm": 1.5038086339744385,
+    "M2_hist": 1.4032890330314958,
+    "M2_ridge": 1.6292209606493306
+   }
+  },
+  "n_groups": 30863,
+  "n_pairs": 337,
+  "n_rows": 32530,
+  "retrained_descriptor_ridge_on_filtered": {
+   "M1_mae": 1.6097889459990464,
+   "M2_concordance": 0.40404040404040403,
+   "M2_mae": 1.609778951919959,
+   "delta_mae_blind_minus_aware": 9.994079087416452e-06,
+   "n_evaluable": 297
+  },
+  "retrained_esm_ridge_on_filtered": {
+   "M1_mae": 1.448761272757723,
+   "M2_concordance": 0.5185185185185185,
+   "M2_mae": 1.447998336710022,
+   "delta_mae_blind_minus_aware": 0.0007629360477010572,
+   "n_evaluable": 297
+  }
+ },
+ "description": "post-H2 benchmark rescore (exploratory; not preregistered)",
+ "n_groups": 68884,
+ "n_pairs": 5321,
+ "n_rows": 77278,
+ "runtime_seconds": 53.4
+}
