@@ -1,0 +1,8 @@
+{
+ "description": "study provenance completeness audit on confirmatory pool",
+ "n_rows": 77278,
+ "n_unknown_groups": 23,
+ "n_unknown_rows": 23,
+ "pct_unknown_rows": 0.029762675017469396,
+ "unknown_rows_form_one_component": true
+}

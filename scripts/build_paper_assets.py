@@ -79,6 +79,7 @@ def main() -> int:
     sdclean = json.loads((CONF / "study-disjoint-clean-sensitivity.json").read_text())
     film = json.loads((CONF / "film-models-metrics.json").read_text())
     filmperm = json.loads((CONF / "film-models-permuted-condition.json").read_text())
+    prov = json.loads((CONF / "study-provenance-audit.json").read_text())
 
     SRC_P, SRC_S, SRC_A = CONF / "primary-metrics.json", CONF / "secondary-split-metrics.json", CONF / "secondary-analyses.json"
     SRC_K, SRC_G, SRC_R = DESIGN / "kill-test-results.json", DESIGN / "g3-artifacts.json", DESIGN / "parsed-row-summary.json"
@@ -97,6 +98,7 @@ def main() -> int:
     SRC_SDC = CONF / "study-disjoint-clean-sensitivity.json"
     SRC_FILM = CONF / "film-models-metrics.json"
     SRC_FILMP = CONF / "film-models-permuted-condition.json"
+    SRC_PROV = CONF / "study-provenance-audit.json"
     POP_P = "primary confirmatory split, 77,278 out-of-fold exact-point rows"
     POP_S = "secondary confirmatory split (peptide key), 77,278 out-of-fold exact-point rows"
     POP_H1 = "full snapshot, 96,604 exact-point rows"
@@ -454,6 +456,8 @@ def main() -> int:
     put("SdjCleanEsmDelta", sdclean["families"]["esm_ridge"]["delta_mae"], "{:.4f}", SRC_SDC, "families.esm_ridge.delta_mae", "study-disjoint clean sensitivity")
     put("SdjCleanRidgeConc", sdclean["families"]["descriptor_ridge"]["M2_concordance"], "{:.3f}", SRC_SDC, "families.descriptor_ridge.M2_concordance", "study-disjoint clean sensitivity")
     put("SdjCleanEsmConc", sdclean["families"]["esm_ridge"]["M2_concordance"], "{:.3f}", SRC_SDC, "families.esm_ridge.M2_concordance", "study-disjoint clean sensitivity")
+    put("SdjUnknownRows", prov["n_unknown_rows"], "{:,}", SRC_PROV, "n_unknown_rows", "confirmatory pool, missing publication provenance")
+    put("SdjUnknownPct", prov["pct_unknown_rows"], "{:.2f}", SRC_PROV, "pct_unknown_rows", "confirmatory pool, missing publication provenance")
     put("AcrDeltaLo", acrb["multi_row_delta_mae"]["ci_lo"], "{:.4f}", SRC_AB, "multi_row_delta_mae.ci_lo", "ACR multi-row, primary split")
     put("AcrDeltaHi", acrb["multi_row_delta_mae"]["ci_hi"], "{:.4f}", SRC_AB, "multi_row_delta_mae.ci_hi", "ACR multi-row, primary split")
     put("AcrConcLo", acrb["acr_concordance"]["ci_lo"], "{:.3f}", SRC_AB, "acr_concordance.ci_lo", "ACR, primary split")
