@@ -90,7 +90,7 @@ def main():
     r1 = [m for m in rs["R1_condition_resolved_rows"]["ranking_by_mae"] if m != "M0"]
     r2 = [m for m in rs["R2_aggregated_group_mean_labels"]["ranking_by_mae"] if m != "M0"]
     r3_mae = rs["R3_standard_condition_filtered"]["full_trained_models_on_filtered_subset"]["model_mae"]
-    r3 = [k for k, _ in sorted(r3_mae.items()) if k != "M0"]
+    r3 = [k for k, _ in sorted(r3_mae.items(), key=lambda kv: kv[1]) if k != "M0"]
     def rank_vec(order):
         return [order.index(m) for m in r1]
     tau12 = kendalltau(rank_vec(r1), rank_vec(r2)).statistic

@@ -38,7 +38,7 @@
     "study_fold"
    ],
    "path": "baselines/primary-predictions.csv.gz",
-   "sha256": "7ca42f0696c4ce0c9417018442c9bbe0f42b820d779b025191096eb02c4f307f"
+   "sha256": "28e0bf931692244e072e98b847ec8ebf0b83c6a6461b00e5454c9105bff4b04c"
   },
   "study_disjoint_folds": {
    "path": "folds/study-disjoint-folds.csv",
@@ -46,13 +46,13 @@
   },
   "study_disjoint_predictions": {
    "path": "baselines/study-disjoint-predictions.csv.gz",
-   "sha256": "91cff93a75cf02728cb624d0e71ba451ef41d3e77f659ebe538409d50888b542"
+   "sha256": "a01f868ec5fa8768c5d2649133fd58541e72a36c9e5ba2c2d79ed34de97db526"
   }
  },
  "kendall_tau": {
   "R1_vs_R2": 0.9999999999999999,
-  "R1_vs_R3": -0.06666666666666665,
-  "R2_vs_R3": -0.06666666666666665
+  "R1_vs_R3": 0.8666666666666666,
+  "R2_vs_R3": 0.8666666666666666
  },
  "licence": {
   "code": "MIT",
@@ -88,12 +88,12 @@
   "M1_ridge"
  ],
  "ranking_R3_standard_condition": [
-  "M1_esm",
   "M1_hist",
-  "M1_ridge",
-  "M2_esm",
   "M2_hist",
-  "M2_ridge"
+  "M2_esm",
+  "M1_esm",
+  "M2_ridge",
+  "M1_ridge"
  ],
  "runtime_seconds": 1.8,
  "seed": 20261229,

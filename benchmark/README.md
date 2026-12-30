@@ -40,7 +40,7 @@ The release contains frozen split assignments, baseline out-of-fold predictions,
 - Primary condition-resolved benchmark: 77,278 rows, 68,884 groups, 5,321 condition-contrast pairs (4,618 observed non-tied/evaluable pairs).
 - Group-mean-label rescore (R2): 68,884 group labels; 5,208 groups have at least two rows.
 - Standard-condition subset (R3): 32,530 rows, 30,863 groups, 337 contrast pairs (297 evaluable).
-- Model MAE ranking: R1 and R2 agree exactly (Kendall tau = 1.00); R1 and R2 versus R3 give tau = -0.07.
+- Model MAE ranking: R1 and R2 agree exactly (Kendall tau = 1.00); R1 and R2 versus R3 give tau = 0.93.
 
 ## How to use
 
