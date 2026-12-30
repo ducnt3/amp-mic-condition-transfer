@@ -1,0 +1,52 @@
+{
+ "LRT_condition_fixed_effects_ML": {
+  "LR": 1726.0541289206594,
+  "df": 49,
+  "p_value": 0.0
+ },
+ "M1": {
+  "converged": true,
+  "llf_ml": -173743.08462681476,
+  "mae_fixed": 1.810170970296081,
+  "n_fixed": 59,
+  "n_rows": 77278,
+  "r2_conditional": 0.652687141562216,
+  "r2_marginal": 0.12401779038262156,
+  "runtime_seconds": 54.1,
+  "variance_components": {
+   "group_within_study_intercept": 3.3365554090883047,
+   "residual": 2.191972343168506,
+   "study_intercept": 0.0
+  }
+ },
+ "M2": {
+  "converged": true,
+  "llf_ml": -172880.05756235443,
+  "mae_fixed": 1.7955131108176243,
+  "n_fixed": 108,
+  "n_rows": 77278,
+  "r2_conditional": 0.6857749323767699,
+  "r2_marginal": 0.14239012571868193,
+  "runtime_seconds": 54.2,
+  "variance_components": {
+   "group_within_study_intercept": 3.4470674796713556,
+   "residual": 1.9933479895456832,
+   "study_intercept": 0.0
+  }
+ },
+ "description": "post-freeze exploratory linear mixed model: ML, random intercepts for study and peptide-strain group within study, condition/metadata fixed effects; not preregistered",
+ "model": "statsmodels MixedLM, ML, sparse variance-component design",
+ "multi_study_groups": 859,
+ "n_condition_only_features": 49,
+ "n_groups": 68884,
+ "n_rows": 77278,
+ "n_studies": 4094,
+ "oof_fixed_effects": {
+  "alphas": "ML mixed model per fold; fixed-effect population predictions",
+  "concordance": 0.5797964486790819,
+  "mae": 1.7986086799878502,
+  "n_evaluable": 4618,
+  "n_rows": 77278
+ },
+ "runtime_seconds": 345.8
+}

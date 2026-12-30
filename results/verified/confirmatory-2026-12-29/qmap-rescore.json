@@ -1,0 +1,61 @@
+{
+ "description": "post-H2 external benchmark rescore on QMAP (E. coli, canonical L-aa, free termini)",
+ "model": "Ridge(alpha=10) on frozen facebook/esm2_t6_8M_UR50D mean-pooled embeddings (320-d); log10 MIC target as in QMAP",
+ "n_filtered_dataset": 5014,
+ "runtime_seconds": 29.8,
+ "split0_condition_resolved": {
+  "mae_aggregated_qmap_label": 0.5585534719971782,
+  "mae_condition_resolved_row_label": 0.5851701650794132,
+  "mae_matched_row_mean_vs_qmap_label": 0.03979295450457987,
+  "n_exact_point_rows": 1057,
+  "n_matched_sequences": 728,
+  "note": "prediction is one value per peptide from the QMAP split-0 model; condition-resolved labels are DBAASP v4 exact-point log10(uM) rows matched by sequence and E. coli species",
+  "pcc_aggregated_qmap_label_vs_pred": 0.5256965347372772,
+  "pcc_condition_resolved_row_label_vs_pred": 0.5109378134891069,
+  "pcc_matched_row_mean_vs_qmap_label": 0.9790775691106854,
+  "rows_per_matched_sequence_mean": 1.4326923076923077
+ },
+ "splits": [
+  {
+   "mae_log10": 0.5581316940355797,
+   "n_test": 975,
+   "n_train": 3998,
+   "pearson_r": 0.5843311463035118,
+   "split": 0
+  },
+  {
+   "mae_log10": 0.5799570294782593,
+   "n_test": 1159,
+   "n_train": 3836,
+   "pearson_r": 0.5493730841282696,
+   "split": 1
+  },
+  {
+   "mae_log10": 0.566398161239124,
+   "n_test": 1083,
+   "n_train": 3862,
+   "pearson_r": 0.5986354288100482,
+   "split": 2
+  },
+  {
+   "mae_log10": 0.5886433902349422,
+   "n_test": 1103,
+   "n_train": 3888,
+   "pearson_r": 0.5886573270409916,
+   "split": 3
+  },
+  {
+   "mae_log10": 0.5618651867907286,
+   "n_test": 1127,
+   "n_train": 3789,
+   "pearson_r": 0.5632432410620745,
+   "split": 4
+  }
+ ],
+ "summary": {
+  "mae_log10_mean": 0.5709990923557268,
+  "pearson_r_max": 0.5986354288100482,
+  "pearson_r_mean": 0.5768480454689792,
+  "pearson_r_min": 0.5493730841282696
+ }
+}

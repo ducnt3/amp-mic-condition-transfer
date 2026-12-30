@@ -1,0 +1,56 @@
+{
+ "alpha_note": "Ridge alpha fixed at 10.0 (the alpha selected in every ESM-8M fold); secondary split not run to bound CPU time",
+ "embedding_file_sha256": "70dd4414e82dacdfcf1f0a4ecce03874229d4d3230d227a33ddbc3c19cbfdb1a",
+ "mode": "posthoc_esm650m_models",
+ "model": "facebook/esm2_t33_650M_UR50D",
+ "n_features_blind": 1339,
+ "n_features_cond": 1388,
+ "n_groups": 68884,
+ "n_pairs": 5321,
+ "n_rows": 77278,
+ "predictions_sha256": "49b321ae5dd902a54ccc433dd03c3414daf4213287d604c8a37c318a7220a9e2",
+ "runtime_seconds": 29.5,
+ "splits": {
+  "primary": {
+   "M1_esm_alphas": [
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0
+   ],
+   "M1_esm_mae": 1.5039025943719617,
+   "M2_esm_alphas": [
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0
+   ],
+   "M2_esm_concordance": 0.605781723689909,
+   "M2_esm_mae": 1.4945728544912413,
+   "M2_esm_n_evaluable": 4618,
+   "bootstrap": {
+    "M2_concordance": {
+     "ci_hi": 0.6238788238871504,
+     "ci_lo": 0.5866237727542034,
+     "n_draws": 2000,
+     "n_evaluable": 4618,
+     "n_obs_tied": 703,
+     "n_pred_tied_among_evaluable": 331,
+     "observed": 0.605781723689909,
+     "p_one_sided": 0.0004997501249375312
+    },
+    "delta_mae": {
+     "ci_hi": 0.010724628582911871,
+     "ci_lo": 0.007857431559028882,
+     "n_draws": 2000,
+     "observed": 0.009329739880720389,
+     "p_one_sided": 0.0004997501249375312
+    }
+   },
+   "delta_mae_M1_minus_M2": 0.009329739880720389,
+   "seconds": 23.0
+  }
+ }
+}

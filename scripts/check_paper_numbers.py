@@ -12,9 +12,9 @@ CLAIMS = json.loads(Path("paper/claims.json").read_text())
 # typed numbers allowed in prose: design constants fixed in preregistration v1, software/version/identifier tokens
 ALLOWED = {
     "1", "2", "3", "4", "5", "7", "8", "9", "10", "15", "17", "20", "25", "31", "40", "50", "51", "95", "100", "200",
-    "300", "0", "0.05", "0.5", "0.60", "0.10", "0.1", "1.0", "1.5", "1e-9", "10", "25", "100", "1000", "2000",
+    "300", "0", "0.05", "0.5", "0.25", "0.60", "0.10", "0.1", "1.0", "1.5", "1e-9", "10", "25", "100", "1000", "2000",
     "2026", "2027", "12", "28", "29", "22", "58", "23", "57", "18", "15", "4.0.1", "4.0", "3.12.10", "1", "2.5", "97.5",
-    "10,000", "100,000", "1,000", "0.0005", "20261228", "20261229", "20261230", "20261231", "0.46", "0.48", "07", "08", "19", "256", "3.12", "320", "6", "650",
+    "10,000", "100,000", "1,000", "0.0005", "20261228", "20261229", "20261230", "20261231", "0.46", "0.48", "07", "08", "19", "256", "3.12", "320", "6", "650", "1280",
 }
 
 
@@ -35,7 +35,7 @@ def main() -> int:
     unknown = sorted(u for u in used if u not in CLAIMS and u not in known_latex)
     prose = re.sub(r"\\[A-Za-z]+\*?", " ", text)
     nums = re.findall(r"(?<![A-Za-z\\])v?\d+(?:\.\d+)?(?:,\d{3})?", prose)
-    bad = sorted({n for n in nums if n not in ALLOWED and n.replace(",", "") not in ALLOWED and not n in {"v1", "v4", "v4.0"}})
+    bad = sorted({n for n in nums if n not in ALLOWED and n.replace(",", "") not in ALLOWED and not n in {"v1", "v3", "v4", "v4.0"}})
     print("unknown macros:", unknown)
     print("typed numbers not in allowlist:", bad)
     parts = re.split(r"\\(?:sub)*section\*?\{([^}]*)\}", body)

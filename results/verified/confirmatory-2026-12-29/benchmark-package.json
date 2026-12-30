@@ -1,0 +1,102 @@
+{
+ "baseline_models_primary": [
+  "M0",
+  "M1_ridge",
+  "M2_ridge",
+  "M1_hist",
+  "M2_hist",
+  "M1_esm",
+  "M2_esm"
+ ],
+ "description": "Frozen exact-point AMP MIC rows with condition metadata on DBAASP v4; primary split holds out peptide-strain groups (20% development partition, 80% confirmatory pool in 5 group folds)",
+ "files": {
+  "primary_folds": {
+   "path": "folds/primary-group-folds.csv",
+   "sha256": "37aaee0d92076e40c7a8094450ad558e295c3feff63a41e5777ee05f2b214a78"
+  },
+  "primary_predictions": {
+   "columns": [
+    "group_key",
+    "peptide_key_x",
+    "species_x",
+    "y",
+    "medium",
+    "salt",
+    "cfu",
+    "ph",
+    "ionic",
+    "pred_M0",
+    "pred_M1_ridge",
+    "pred_M2_ridge",
+    "pred_M1_hist",
+    "pred_M2_hist",
+    "pred_M1_esm",
+    "pred_M2_esm",
+    "peptide_key_y",
+    "species_y",
+    "fold",
+    "study_fold"
+   ],
+   "path": "baselines/primary-predictions.csv.gz",
+   "sha256": "7ca42f0696c4ce0c9417018442c9bbe0f42b820d779b025191096eb02c4f307f"
+  },
+  "study_disjoint_folds": {
+   "path": "folds/study-disjoint-folds.csv",
+   "sha256": "6e392b903d241b1de7faef1445bf265df181aad7d37f02e525fd17b39eeb0d4d"
+  },
+  "study_disjoint_predictions": {
+   "path": "baselines/study-disjoint-predictions.csv.gz",
+   "sha256": "91cff93a75cf02728cb624d0e71ba451ef41d3e77f659ebe538409d50888b542"
+  }
+ },
+ "kendall_tau": {
+  "R1_vs_R2": 0.9999999999999999,
+  "R1_vs_R3": -0.06666666666666665,
+  "R2_vs_R3": -0.06666666666666665
+ },
+ "licence": {
+  "code": "MIT",
+  "derived_results_and_predictions": "CC BY 4.0",
+  "raw_DBAASP_records": "not redistributed; attribution required"
+ },
+ "n_confirmatory_groups": 68884,
+ "n_confirmatory_peptides": 14880,
+ "n_confirmatory_rows": 77278,
+ "n_confirmatory_species": 692,
+ "n_dev_groups": 17221,
+ "n_exact_groups_total": 86105,
+ "n_exact_rows_total": 96604,
+ "n_folds": 5,
+ "n_study_disjoint_components": 3791,
+ "n_study_disjoint_composite_ids": 4094,
+ "n_study_disjoint_studies": 3791,
+ "name": "DBAASP v4 condition-transfer benchmark",
+ "ranking_R1_condition_resolved": [
+  "M2_hist",
+  "M1_hist",
+  "M2_esm",
+  "M1_esm",
+  "M2_ridge",
+  "M1_ridge"
+ ],
+ "ranking_R2_group_mean": [
+  "M2_hist",
+  "M1_hist",
+  "M2_esm",
+  "M1_esm",
+  "M2_ridge",
+  "M1_ridge"
+ ],
+ "ranking_R3_standard_condition": [
+  "M1_esm",
+  "M1_hist",
+  "M1_ridge",
+  "M2_esm",
+  "M2_hist",
+  "M2_ridge"
+ ],
+ "runtime_seconds": 1.8,
+ "seed": 20261229,
+ "snapshot": "DBAASP v4 API 2026-12-28 (frozen snapshot; see project data provenance)",
+ "study_disjoint_split": "publication components (connected components of composite study_id strings sharing any PubMed/identifier token); cluster bootstrap resamples components"
+}

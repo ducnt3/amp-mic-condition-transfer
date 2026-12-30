@@ -1,0 +1,25 @@
+{
+ "acr_style_multirow_delta_mae": {
+  "ci_hi": 0.028844893853872303,
+  "ci_lo": 0.012736390948290755,
+  "draws": 2000,
+  "n_groups": 5208,
+  "n_rows": 13602,
+  "observed": 0.020929559612061333,
+  "p_one_sided": 0.0004997501249375312,
+  "seed": 20261229
+ },
+ "all_rows_delta_mae": 0.003683892826461088,
+ "alphas": [
+  1000.0,
+  1000.0,
+  1000.0,
+  1000.0,
+  10000.0
+ ],
+ "concordance": 0.6244045041143352,
+ "description": "post-H2 two-way within-group/study fixed-effects additive condition estimator (group and study demeaning; validation group-centred); exploratory, not preregistered",
+ "n_evaluable": 4618,
+ "oob_r2_within_demeaned": -0.00799602360954177,
+ "runtime_seconds": 64.4
+}

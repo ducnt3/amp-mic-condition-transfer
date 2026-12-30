@@ -57,6 +57,11 @@ Prespecified secondary analyses (`secondary-analyses.json`): contrast-bearing-ro
 - `secondary-split-metrics.json` — copy of `results/runs/confirmatory-secondary-split/metrics.json`
 - `secondary-analyses.json` — copy of `results/runs/confirmatory-secondary/secondary.json`
 - `esm-models-metrics.json` — post-H2 ESM-2 (8M) embedding Ridge models (M1_esm/M2_esm) on primary and secondary splits (same folds, preprocessing, alpha grid).
+- `study-id-null.json` — post-H2 capacity-matched permutation null for the study-ID boundary (50 permutations of study labels across groups; null mean −0.191, q95 −0.189, empirical p 0.020 vs observed 0.225).
+- `within-group-fe.json` — post-H2 two-way within-group/study fixed-effects additive condition estimator (multi-row ΔMAE 0.0209 [0.0127, 0.0288], concordance 0.624).
+- `noise-ceiling-concordance.json` — post-H2 same-condition-spread concordance ceiling (sigma 1.54 log2; ceiling 0.774; M2 Ridge 70%, HistGBM 81%, ACR 82%).
+- `qmap-rescore.json` — post-H2 external QMAP E. coli benchmark rescore (5 homology-aware splits, ESM-2 8M Ridge; matched split-0 condition-resolved comparison).
+- `esm650m-metrics.json` — post-H2 ESM-2 650M embedding Ridge models on primary split (fixed alpha=10; primary split only).
 - `study-disjoint-split.json` — post-H2 O4 study-disjoint 5-fold split by study_id: descriptor and ESM-2 Ridge, 4,094 studies, 4,377 same-fold pairs (3,772 evaluable), cluster bootstrap.
 - `acr-bootstrap.json` — post-H2 bootstrap CIs for the prespecified secondary S4 (ACR): multi-row ΔMAE CI [0.0351, 0.0472], concordance CI [0.614, 0.654].
 - `benchmark-rescore.json` — post-H2 benchmark rescore: condition-resolved rows (R1), peptide–strain group-mean aggregated labels (R2), standard-condition filtered benchmark (R3).

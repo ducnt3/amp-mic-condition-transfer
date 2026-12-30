@@ -82,6 +82,18 @@ def context(macro: str) -> dict:
     if macro.startswith("Acr"):
         return {"split": "primary 5-fold split", "model": "ACR additive condition reference", "subset": "multi-row groups / all pairs",
                 "pooled_or_per_cell": "multi-row subset / per pair", "confirmatory_or_exploratory": "post-H2 uncertainty for prespecified secondary S4", "adjusted": "unadjusted"}
+    if macro.startswith("Noise"):
+        return {"split": "confirmatory pool, primary split; noise variance from full-set same-condition pair differences", "model": "none (noise-ceiling derivation)", "subset": "evaluable contrast pairs / same-condition pairs",
+                "pooled_or_per_cell": "per pair", "confirmatory_or_exploratory": "post-H2 noise-ceiling analysis", "adjusted": "unadjusted"}
+    if macro.startswith("SidNull"):
+        return {"split": "primary 5-fold group split; study labels permuted across groups", "model": "M1 + pseudo-study target encoding", "subset": "confirmatory pool, 50 permutations",
+                "pooled_or_per_cell": "pooled", "confirmatory_or_exploratory": "post-H2 capacity-matched null", "adjusted": "unadjusted"}
+    if macro.startswith("Qmap"):
+        return {"split": "QMAP predefined homology-aware splits (5 splits; split 0 matched subset)", "model": "Ridge on frozen ESM-2 (8M) embeddings", "subset": "QMAP E. coli canonical L-aa free-termini benchmark",
+                "pooled_or_per_cell": "per peptide / matched rows", "confirmatory_or_exploratory": "post-H2 external benchmark rescore", "adjusted": "unadjusted"}
+    if macro.startswith("EsmSix"):
+        return {"split": "primary 5-fold peptide-strain GroupKFold (seed 20261229)", "model": "Ridge (fixed alpha 10) with frozen ESM-2 650M embeddings", "subset": "confirmatory pool",
+                "pooled_or_per_cell": "pooled / per pair", "confirmatory_or_exploratory": "post-H2 exploratory experiment (primary split only)", "adjusted": "unadjusted"}
     if macro.startswith("Esm"):
         return {"split": "frozen snapshot analogue: primary/secondary 5-fold splits (seed 20261229)", "model": "Ridge with frozen ESM-2 (8M) embeddings",
                 "subset": "confirmatory pool", "pooled_or_per_cell": "pooled / per pair", "confirmatory_or_exploratory": "post-H2 exploratory experiment", "adjusted": "unadjusted"}

@@ -1,57 +1,57 @@
 {
  "comparison_to_primary_group_split": {
   "descriptor_M1_mae_group_split": 1.6664193417613546,
-  "descriptor_M1_mae_increase": 0.1076577498562643,
-  "descriptor_M1_mae_study_disjoint": 1.774077091617619,
+  "descriptor_M1_mae_increase": 0.12812347159051196,
+  "descriptor_M1_mae_study_disjoint": 1.7945428133518666,
   "esm_M1_mae_group_split": 1.5721425221998726,
-  "esm_M1_mae_increase": 0.1513811419444142,
-  "esm_M1_mae_study_disjoint": 1.7235236641442868
+  "esm_M1_mae_increase": 0.16914585366075507,
+  "esm_M1_mae_study_disjoint": 1.7412883758606277
  },
- "description": "post-H2 O4 study-disjoint 5-fold split grouped by study_id (seed 20261229); rows of a study stay in one fold",
+ "description": "post-freeze study-disjoint 5-fold split grouped by publication components (connected components of study_id strings sharing any PubMed identifier token); rows in the same publication component stay in one fold; cluster bootstrap resamples publication components",
  "descriptor_ridge": {
-  "M1_mae": 1.774077091617619,
-  "M2_concordance": 0.5526246023329798,
-  "M2_mae": 1.7731141424927381,
+  "M1_mae": 1.7945428133518666,
+  "M2_concordance": 0.5493262140859395,
+  "M2_mae": 1.7940437944951884,
   "alphas_M1": [
-   100.0,
-   1000.0,
    10.0,
+   100.0,
+   100.0,
    1000.0,
    100.0
   ],
   "alphas_M2": [
+   10.0,
    100.0,
    1000.0,
-   10.0,
    1000.0,
    100.0
   ],
   "bootstrap": {
    "M2_concordance": {
-    "ci_hi": 0.5736977487163162,
-    "ci_lo": 0.5311160753638828,
+    "ci_hi": 0.5945203909721185,
+    "ci_lo": 0.5044946122975661,
     "n_draws": 2000,
-    "n_evaluable": 3772,
-    "n_obs_tied": 605,
-    "n_pred_tied_among_evaluable": 329,
-    "observed": 0.5526246023329798,
-    "p_one_sided": 0.0004997501249375312
+    "n_evaluable": 3933,
+    "n_obs_tied": 615,
+    "n_pred_tied_among_evaluable": 331,
+    "observed": 0.5493262140859395,
+    "p_one_sided": 0.014992503748125937
    },
    "delta_mae": {
-    "ci_hi": 0.002769004312940687,
-    "ci_lo": -0.0008200049268695609,
+    "ci_hi": 0.006019065062953791,
+    "ci_lo": -0.00531037088645534,
     "n_draws": 2000,
-    "observed": 0.0009629491248808186,
-    "p_one_sided": 0.1519240379810095
+    "observed": 0.0004990188566782461,
+    "p_one_sided": 0.42778610694652675
    }
   },
-  "delta_mae_M1_minus_M2": 0.0009629491248808186,
-  "n_pairs_evaluable": 3772
+  "delta_mae_M1_minus_M2": 0.0004990188566782461,
+  "n_pairs_evaluable": 3933
  },
  "esm_ridge": {
-  "M1_mae": 1.7235236641442868,
-  "M2_concordance": 0.6045864262990456,
-  "M2_mae": 1.7210202664308238,
+  "M1_mae": 1.7412883758606277,
+  "M2_concordance": 0.5912789219425375,
+  "M2_mae": 1.7394398933822295,
   "alphas_M1": [
    10.0,
    10.0,
@@ -68,45 +68,48 @@
   ],
   "bootstrap": {
    "M2_concordance": {
-    "ci_hi": 0.6257340003125984,
-    "ci_lo": 0.5821239901077057,
+    "ci_hi": 0.6398394532692889,
+    "ci_lo": 0.5421032291413787,
     "n_draws": 2000,
-    "n_evaluable": 3772,
-    "n_obs_tied": 605,
-    "n_pred_tied_among_evaluable": 329,
-    "observed": 0.6045864262990456,
+    "n_evaluable": 3933,
+    "n_obs_tied": 615,
+    "n_pred_tied_among_evaluable": 331,
+    "observed": 0.5912789219425375,
     "p_one_sided": 0.0004997501249375312
    },
    "delta_mae": {
-    "ci_hi": 0.004181002206387003,
-    "ci_lo": 0.0007687001486667233,
+    "ci_hi": 0.007316721846106804,
+    "ci_lo": -0.003604068306489372,
     "n_draws": 2000,
-    "observed": 0.0025033977134629737,
-    "p_one_sided": 0.0024987506246876563
+    "observed": 0.0018484824783981946,
+    "p_one_sided": 0.24987506246876562
    }
   },
-  "delta_mae_M1_minus_M2": 0.0025033977134629737,
-  "n_pairs_evaluable": 3772
+  "delta_mae_M1_minus_M2": 0.0018484824783981946,
+  "n_pairs_evaluable": 3933
+ },
+ "fold_publication_components": {
+  "0": 747,
+  "1": 760,
+  "2": 745,
+  "3": 681,
+  "4": 858
  },
  "fold_rows": {
-  "0": 15419,
-  "1": 15561,
-  "2": 15386,
-  "3": 15529,
-  "4": 15383
+  "0": 15398,
+  "1": 15434,
+  "2": 15437,
+  "3": 15606,
+  "4": 15403
  },
- "fold_studies": {
-  "0": 760,
-  "1": 869,
-  "2": 776,
-  "3": 779,
-  "4": 910
- },
+ "n_components_merging_studies": 122,
+ "n_composite_study_ids": 4094,
  "n_groups": 68884,
- "n_pairs_cross_fold": 944,
- "n_pairs_same_fold": 4377,
+ "n_pairs_cross_fold": 773,
+ "n_pairs_same_fold": 4548,
  "n_pairs_total": 5321,
  "n_rows": 77278,
- "n_studies": 4094,
- "runtime_seconds": 118.7
+ "n_rows_in_merged_components": 8740,
+ "n_studies": 3791,
+ "runtime_seconds": 109.2
 }

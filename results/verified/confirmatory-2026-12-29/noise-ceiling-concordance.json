@@ -1,0 +1,31 @@
+{
+ "ACR_concordance": 0.634365526201819,
+ "ACR_fraction_of_ceiling": 0.8198549198724963,
+ "M2_hist_concordance": 0.6294932871372889,
+ "M2_hist_fraction_of_ceiling": 0.8135580310869933,
+ "M2_ridge_concordance": 0.5393027284538762,
+ "M2_ridge_fraction_of_ceiling": 0.6969956231242369,
+ "bootstrap": {
+  "cluster": "peptide-strain group",
+  "draws": 2000,
+  "seed": 20261229
+ },
+ "ceiling_ci95": [
+  0.7680158644452932,
+  0.7789067166198855
+ ],
+ "ceiling_concordance": 0.7737533932228832,
+ "description": "same-condition-spread concordance reference: probability a sign of an observed contrast pair is preserved under independent Gaussian perturbation with variance estimated from same-condition pair differences; cluster bootstrap resamples peptide-strain groups and propagates both sigma and the contrast-pair mix (assumption-based, not an i.i.d. measurement-error bound)",
+ "n_contrast_pairs_evaluable": 4618,
+ "n_same_condition_diffs": 11887,
+ "runtime_seconds": 9.4,
+ "sigma_ci95": [
+  1.4823431158659708,
+  1.5766592002579447
+ ],
+ "sigma_same_log2": 1.5361109386531142,
+ "sigma_sensitivity": {
+  "sigma_minus25_ceiling": 0.8246090680562513,
+  "sigma_plus25_ceiling": 0.7346652294065956
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "counts_dedup": {
+  "exact_point_rows": 96604,
+  "mic_rows_deduped": 136971,
+  "parsed_mic_rows": 133456,
+  "rows_dropped_exact_duplicate": 2425
+ },
+ "counts_raw": {
+  "exact_point_rows": 98148,
+  "mic_rows_deduped": 139084,
+  "parsed_mic_rows": 135566,
+  "rows_dropped_exact_duplicate": 0
+ },
+ "dedup_applied": {
+  "condition_contrast": {
+   "frac_ge_fourfold": 0.40652905870297174,
+   "frac_ge_twofold": 0.7643097643097643,
+   "median_abs_log2": 1.0,
+   "n_pairs": 6831
+  },
+  "n_exact_rows": 96604,
+  "n_groups": 86105,
+  "no_detected_contrast": {
+   "frac_ge_fourfold": 0.41785143434003535,
+   "frac_ge_twofold": 0.8093715824009422,
+   "median_abs_log2": 1.0,
+   "n_pairs": 11887
+  }
+ },
+ "dedup_disabled": {
+  "condition_contrast": {
+   "frac_ge_fourfold": 0.4092604501607717,
+   "frac_ge_twofold": 0.7639871382636656,
+   "median_abs_log2": 1.0114956388378293,
+   "n_pairs": 7775
+  },
+  "n_exact_rows": 98148,
+  "n_groups": 86105,
+  "no_detected_contrast": {
+   "frac_ge_fourfold": 0.38300239167918126,
+   "frac_ge_twofold": 0.7373046331831581,
+   "median_abs_log2": 1.0,
+   "n_pairs": 17979
+  }
+ },
+ "description": "post-freeze sensitivity retaining exact-duplicate rows (dedupe disabled in parser; exploratory, not preregistered)",
+ "rows_dropped_exact_duplicate": 2425,
+ "runtime_seconds": 17.3
+}

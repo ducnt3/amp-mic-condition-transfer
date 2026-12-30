@@ -184,7 +184,7 @@ def load_manifest(pilot_dir: Path | str = DEFAULT_PILOT_DIR) -> dict:
     return json.loads((Path(pilot_dir) / "fetch_manifest.json").read_text())
 
 
-def parse_snapshot(pilot_dir: Path | str = DEFAULT_PILOT_DIR) -> tuple[pd.DataFrame, dict]:
+def parse_snapshot(pilot_dir: Path | str = DEFAULT_PILOT_DIR, dedupe: bool = True) -> tuple[pd.DataFrame, dict]:
     """Parse every MIC row of the frozen snapshot; return (rows DataFrame, counts)."""
     pilot_dir = Path(pilot_dir)
     rec_dir = pilot_dir / "raw" / "records"
@@ -274,10 +274,11 @@ def parse_snapshot(pilot_dir: Path | str = DEFAULT_PILOT_DIR) -> tuple[pd.DataFr
         seen = set()
         for r in rows:
             dk = r["dedupe_key"]
-            if dk in seen:
-                counts["rows_dropped_exact_duplicate"] += 1
-                continue
-            seen.add(dk)
+            if dedupe:
+                if dk in seen:
+                    counts["rows_dropped_exact_duplicate"] += 1
+                    continue
+                seen.add(dk)
             m = r["measure"].upper()
             g = (r["measure_group"] or "").upper()
             if not (m == "MIC" or g == "MIC"):
@@ -320,9 +321,10 @@ def parse_snapshot(pilot_dir: Path | str = DEFAULT_PILOT_DIR) -> tuple[pd.DataFr
             })
 
     df = pd.DataFrame(out_rows)
-    for key, expected in EXPECTED_COUNTS.items():
-        if counts[key] != expected:
-            raise AssertionError(f"parsed count mismatch for {key}: {counts[key]} != {expected}")
+    if dedupe:
+        for key, expected in EXPECTED_COUNTS.items():
+            if counts[key] != expected:
+                raise AssertionError(f"parsed count mismatch for {key}: {counts[key]} != {expected}")
     return df, dict(counts)
 
 

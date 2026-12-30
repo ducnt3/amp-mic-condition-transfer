@@ -7,6 +7,7 @@ Promoted 2026-12-29 19:26 (+07, system clock). These are frozen pre-confirmatory
 - `dev-diagnostics.json` — dev-partition variance, additive reference, study-ID boundary, permutation-null and target-encoding diagnostics (`results/runs/dev-ceiling/ceiling.json`; exploratory, 60 permutations).
 - `same-condition-control.json` — post-H2 same-condition control computed from the frozen snapshot (condition-contrast vs identical-condition within-group pairs; cluster bootstrap 2,000 draws, seed 20261229). Added during G5.5 review; exploratory/post-H2, not preregistered.
 - `esm2-8m-embeddings-meta.json` — post-H2 metadata for the frozen ESM-2 (8M) mean-pooled embeddings of all 15,459 exact-point peptides (model `facebook/esm2_t6_8M_UR50D`; embedding parquet cached locally and hashed in the meta file).
+- `esm2-650m-embeddings-meta.json` — post-H2 metadata for frozen ESM-2 650M mean-pooled embeddings (1280-dim; `facebook/esm2_t33_650M_UR50D`; embedding file SHA-256 `70dd4414…db1a`).
 - `g3-artifacts.json` — row reconciliation against the kill test, feature/vocabulary counts and split sizes (`results/runs/g3-artifacts/artifacts.json`).
 
 The confirmatory results are in `../confirmatory-2026-12-29/`.

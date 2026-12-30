@@ -67,12 +67,30 @@ def main() -> int:
     rescore = json.loads((CONF / "benchmark-rescore.json").read_text())
     sdis = json.loads((CONF / "study-disjoint-split.json").read_text())
     acrb = json.loads((CONF / "acr-bootstrap.json").read_text())
+    esm650 = json.loads((CONF / "esm650m-metrics.json").read_text())
+    qmap = json.loads((CONF / "qmap-rescore.json").read_text())
+    sidnull = json.loads((CONF / "study-id-null.json").read_text())
+    nceil = json.loads((CONF / "noise-ceiling-concordance.json").read_text())
+    mixed = json.loads((CONF / "mixed-effects-model.json").read_text())
+    battle = json.loads((CONF / "battleamp-rescore.json").read_text())
+    dramp = json.loads((CONF / "dramp-schema-audit.json").read_text())
+    benchpkg = json.loads((CONF / "benchmark-package.json").read_text())
+    dedup = json.loads((CONF / "dedup-sensitivity.json").read_text())
 
     SRC_P, SRC_S, SRC_A = CONF / "primary-metrics.json", CONF / "secondary-split-metrics.json", CONF / "secondary-analyses.json"
     SRC_K, SRC_G, SRC_R = DESIGN / "kill-test-results.json", DESIGN / "g3-artifacts.json", DESIGN / "parsed-row-summary.json"
     SRC_SC, SRC_PH = DESIGN / "same-condition-control.json", CONF / "posthoc-review-analyses.json"
     SRC_ESM, SRC_RS = CONF / "esm-models-metrics.json", CONF / "benchmark-rescore.json"
     SRC_SD, SRC_AB = CONF / "study-disjoint-split.json", CONF / "acr-bootstrap.json"
+    SRC_E650 = CONF / "esm650m-metrics.json"
+    SRC_QM = CONF / "qmap-rescore.json"
+    SRC_SN = CONF / "study-id-null.json"
+    SRC_NC = CONF / "noise-ceiling-concordance.json"
+    SRC_MX = CONF / "mixed-effects-model.json"
+    SRC_BAT = CONF / "battleamp-rescore.json"
+    SRC_DR = CONF / "dramp-schema-audit.json"
+    SRC_BP = CONF / "benchmark-package.json"
+    SRC_DD = CONF / "dedup-sensitivity.json"
     POP_P = "primary confirmatory split, 77,278 out-of-fold exact-point rows"
     POP_S = "secondary confirmatory split (peptide key), 77,278 out-of-fold exact-point rows"
     POP_H1 = "full snapshot, 96,604 exact-point rows"
@@ -89,6 +107,8 @@ def main() -> int:
     # ---- data and populations
     c = kill["counts"]
     put("RecordsTotal", c["records_loaded"], "{:,}", SRC_K, "counts.records_loaded", "frozen DBAASP v4 snapshot")
+    put("RecordsMonomer", c["records_monomer"], "{:,}", SRC_K, "counts.records_monomer", "frozen DBAASP v4 snapshot")
+    put("MicRowsDedup", c["mic_rows_deduped"], "{:,}", SRC_K, "counts.mic_rows_deduped", "frozen DBAASP v4 snapshot")
     put("ParsedRows", parsed["parsed_mic_rows"], "{:,}", SRC_R, "parsed_mic_rows", "parsed MIC rows")
     put("ExactRows", parsed["exact_point_rows"], "{:,}", SRC_R, "exact_point_rows", "exact-point MIC rows in uM")
     put("ExactSharePct", 100 * parsed["conc_type_share"]["exact"], "{:.1f}", SRC_R, "conc_type_share.exact", "parsed MIC rows")
@@ -191,6 +211,8 @@ def main() -> int:
     put("SfiveHi", sb["bootstrap"]["ci_hi"], "{:.4f}", SRC_PH, "study_boundary_bootstrap.bootstrap.ci_hi", POP_P)
     # same-condition control details (all-five-present, medium+cfu, study strata, difference CI)
     sdp = same["full_exact_point"]
+    put("SameTotalPairs", sdp["pairs_total"], "{:,}", SRC_SC, "full_exact_point.pairs_total", "all within-group exact-point pairs")
+    put("PoolSameTotalPairs", same["confirmatory_pool"]["pairs_total"], "{:,}", SRC_SC, "confirmatory_pool.pairs_total", "confirmatory pool within-group exact-point pairs")
     for nm, key in (("SameAllFive", "same_condition_all5"), ("ContrastAllFive", "contrast_all5"), ("SameMedCfu", "same_condition_med_cfu"), ("ContrastMedCfu", "contrast_med_cfu")):
         v = sdp[key]
         put(f"{nm}Pairs", v["n_pairs"], "{:,}", SRC_SC, f"full_exact_point.{key}.n_pairs", "same-condition control")
@@ -250,11 +272,122 @@ def main() -> int:
     put("FiltRetrainRidgeConc", r3["retrained_descriptor_ridge_on_filtered"]["M2_concordance"], "{:.3f}", SRC_RS, "R3.retrained_descriptor_ridge.M2_concordance", "standard-condition filtered benchmark")
     put("FiltRetrainEsmDelta", r3["retrained_esm_ridge_on_filtered"]["delta_mae_blind_minus_aware"], "{:.4f}", SRC_RS, "R3.retrained_esm_ridge.delta", "standard-condition filtered benchmark")
     put("FiltRetrainEsmConc", r3["retrained_esm_ridge_on_filtered"]["M2_concordance"], "{:.3f}", SRC_RS, "R3.retrained_esm_ridge.M2_concordance", "standard-condition filtered benchmark")
+    # noise-ceiling concordance
+    put("NoiseSigma", nceil["sigma_same_log2"], "{:.2f}", SRC_NC, "sigma_same_log2", "same-condition replicate variability")
+    put("NoiseCeil", nceil["ceiling_concordance"], "{:.3f}", SRC_NC, "ceiling_concordance", "sign-preservation noise ceiling")
+    put("NoiseRidgePct", 100 * nceil["M2_ridge_fraction_of_ceiling"], "{:.0f}", SRC_NC, "M2_ridge_fraction_of_ceiling", "M2 Ridge fraction of noise ceiling")
+    put("NoiseHistPct", 100 * nceil["M2_hist_fraction_of_ceiling"], "{:.0f}", SRC_NC, "M2_hist_fraction_of_ceiling", "M2 HistGBM fraction of noise ceiling")
+    put("NoiseAcrPct", 100 * nceil["ACR_fraction_of_ceiling"], "{:.0f}", SRC_NC, "ACR_fraction_of_ceiling", "ACR fraction of noise ceiling")
+    put("NoiseRidgeChance", 100 * (nceil["M2_ridge_concordance"] - 0.5) / (nceil["ceiling_concordance"] - 0.5), "{:.0f}", SRC_NC, "derived: (M2_ridge-0.5)/(ceiling-0.5)", "chance-corrected fraction of reference gap")
+    put("NoiseHistChance", 100 * (nceil["M2_hist_concordance"] - 0.5) / (nceil["ceiling_concordance"] - 0.5), "{:.0f}", SRC_NC, "derived: (M2_hist-0.5)/(ceiling-0.5)", "chance-corrected fraction of reference gap")
+    put("NoiseAcrChance", 100 * (nceil["ACR_concordance"] - 0.5) / (nceil["ceiling_concordance"] - 0.5), "{:.0f}", SRC_NC, "derived: (ACR-0.5)/(ceiling-0.5)", "chance-corrected fraction of reference gap")
+    put("NoiseCeilLo", nceil["ceiling_ci95"][0], "{:.3f}", SRC_NC, "ceiling_ci95[0]", "same-condition-spread ceiling reference")
+    put("NoiseCeilHi", nceil["ceiling_ci95"][1], "{:.3f}", SRC_NC, "ceiling_ci95[1]", "same-condition-spread ceiling reference")
+    put("NoiseSigLo", nceil["sigma_ci95"][0], "{:.2f}", SRC_NC, "sigma_ci95[0]", "same-condition replicate variability")
+    put("NoiseSigHi", nceil["sigma_ci95"][1], "{:.2f}", SRC_NC, "sigma_ci95[1]", "same-condition replicate variability")
+    put("NoiseMinusPct", nceil["sigma_sensitivity"]["sigma_minus25_ceiling"], "{:.3f}", SRC_NC, "sigma_sensitivity.sigma_minus25_ceiling", "same-condition-spread ceiling, sigma -25%")
+    put("NoisePlusPct", nceil["sigma_sensitivity"]["sigma_plus25_ceiling"], "{:.3f}", SRC_NC, "sigma_sensitivity.sigma_plus25_ceiling", "same-condition-spread ceiling, sigma +25%")
+    # mixed-effects model
+    put("MixMoneMAE", mixed["M1"]["mae_fixed"], "{:.3f}", SRC_MX, "M1.mae_fixed", "all primary pool rows, mixed model fixed effects")
+    put("MixMtwoMAE", mixed["M2"]["mae_fixed"], "{:.3f}", SRC_MX, "M2.mae_fixed", "all primary pool rows, mixed model fixed effects")
+    put("MixGroupVar", mixed["M2"]["variance_components"]["group_within_study_intercept"], "{:.3f}", SRC_MX, "M2.variance_components.group_within_study_intercept", "mixed model variance components")
+    put("MixStudyVar", mixed["M2"]["variance_components"]["study_intercept"], "{:.2f}", SRC_MX, "M2.variance_components.study_intercept", "mixed model variance components")
+    put("MixResidVar", mixed["M2"]["variance_components"]["residual"], "{:.3f}", SRC_MX, "M2.variance_components.residual", "mixed model variance components")
+    put("MixRtwoM", mixed["M2"]["r2_marginal"], "{:.3f}", SRC_MX, "M2.r2_marginal", "mixed model M2")
+    put("MixRtwoC", mixed["M2"]["r2_conditional"], "{:.3f}", SRC_MX, "M2.r2_conditional", "mixed model M2")
+    put("MixLR", mixed["LRT_condition_fixed_effects_ML"]["LR"], "{:.0f}", SRC_MX, "LRT_condition_fixed_effects_ML.LR", "ML likelihood-ratio test for 49 condition-only fixed effects")
+    put("MixLRdf", mixed["LRT_condition_fixed_effects_ML"]["df"], "{}", SRC_MX, "LRT_condition_fixed_effects_ML.df", "ML likelihood-ratio test")
+    put("MixOOFMAE", mixed["oof_fixed_effects"]["mae"], "{:.3f}", SRC_MX, "oof_fixed_effects.mae", "primary pool, 5-fold out-of-fold mixed fixed effects")
+    put("MixOOFConc", mixed["oof_fixed_effects"]["concordance"], "{:.3f}", SRC_MX, "oof_fixed_effects.concordance", "primary pool, 5-fold out-of-fold mixed fixed effects")
+    put("MixOOFEval", mixed["oof_fixed_effects"]["n_evaluable"], "{:,}", SRC_MX, "oof_fixed_effects.n_evaluable", "primary pool, 5-fold out-of-fold mixed fixed effects")
+    put("MixDelta", mixed["M1"]["mae_fixed"] - mixed["M2"]["mae_fixed"], "{:.4f}", SRC_MX, "derived: M1.mae_fixed - M2.mae_fixed", "primary pool, mixed model")
+    put("MixGroups", mixed["n_groups"], "{:,}", SRC_MX, "n_groups", "primary pool, mixed model")
+    put("MixMultiStudyGroups", mixed["multi_study_groups"], "{:,}", SRC_MX, "multi_study_groups", "primary pool, mixed model")
+    # BATTLE-AMP frozen published-predictor rescore
+    be = battle["strains"]["ecoli"]; bs = battle["strains"]["saureus"]
+    bme = be["models"]["mbc-attention"]; bms = bs["models"]["mbc-attention"]
+    put("BatModels", battle["n_models"], "{}", SRC_BAT, "n_models", "BATTLE-AMP frozen supplementary predictors")
+    put("BatEcoliRows", bme["n_matched_rows"], "{:,}", SRC_BAT, "strains.ecoli.models.mbc-attention.n_matched_rows", "BATTLE-AMP matched E. coli ATCC 25922 exact-point rows")
+    put("BatEcoliGroups", bme["n_matched_groups"], "{:,}", SRC_BAT, "strains.ecoli.models.mbc-attention.n_matched_groups", "BATTLE-AMP matched E. coli ATCC 25922 exact-point rows")
+    put("BatEcoliPairs", bme["n_evaluable_pairs"], "{:,}", SRC_BAT, "strains.ecoli.models.mbc-attention.n_evaluable_pairs", "BATTLE-AMP matched E. coli contrast pairs")
+    put("BatSaureusRows", bms["n_matched_rows"], "{:,}", SRC_BAT, "strains.saureus.models.mbc-attention.n_matched_rows", "BATTLE-AMP matched S. aureus ATCC 25923 exact-point rows")
+    put("BatSaureusGroups", bms["n_matched_groups"], "{:,}", SRC_BAT, "strains.saureus.models.mbc-attention.n_matched_groups", "BATTLE-AMP matched S. aureus ATCC 25923 exact-point rows")
+    put("BatSaureusPairs", bms["n_evaluable_pairs"], "{:,}", SRC_BAT, "strains.saureus.models.mbc-attention.n_evaluable_pairs", "BATTLE-AMP matched S. aureus contrast pairs")
+    put("BatEcoliShiftTwo", 100 * be["matched_contrast_pair_shift"]["frac_ge_twofold"], "{:.1f}", SRC_BAT, "strains.ecoli.matched_contrast_pair_shift.frac_ge_twofold", "BATTLE-AMP matched E. coli contrast pairs")
+    put("BatEcoliShiftFour", 100 * be["matched_contrast_pair_shift"]["frac_ge_fourfold"], "{:.1f}", SRC_BAT, "strains.ecoli.matched_contrast_pair_shift.frac_ge_fourfold", "BATTLE-AMP matched E. coli contrast pairs")
+    put("BatSaureusShiftTwo", 100 * bs["matched_contrast_pair_shift"]["frac_ge_twofold"], "{:.1f}", SRC_BAT, "strains.saureus.matched_contrast_pair_shift.frac_ge_twofold", "BATTLE-AMP matched S. aureus contrast pairs")
+    put("BatSaureusShiftFour", 100 * bs["matched_contrast_pair_shift"]["frac_ge_fourfold"], "{:.1f}", SRC_BAT, "strains.saureus.matched_contrast_pair_shift.frac_ge_fourfold", "BATTLE-AMP matched S. aureus contrast pairs")
+    put("BatEcoliBestMAE", min(x["row_mae_log2_uM"] for x in be["models"].values()), "{:.3f}", SRC_BAT, "strains.ecoli.models.*.row_mae_log2 min", "BATTLE-AMP 14 predictors, E. coli")
+    put("BatSaureusBestMAE", min(x["row_mae_log2_uM"] for x in bs["models"].values()), "{:.3f}", SRC_BAT, "strains.saureus.models.*.row_mae_log2 min", "BATTLE-AMP 14 predictors, S. aureus")
+    put("BatEcoliRowMedMAE", be["model_summary"]["row_mae_log2_median"], "{:.3f}", SRC_BAT, "strains.ecoli.model_summary.row_mae_log2_median", "BATTLE-AMP 14 predictors, E. coli")
+    put("BatEcoliGroupMedMAE", be["model_summary"]["group_mean_mae_log2_median"], "{:.3f}", SRC_BAT, "strains.ecoli.model_summary.group_mean_mae_log2_median", "BATTLE-AMP 14 predictors, E. coli")
+    put("BatSaureusRowMedMAE", bs["model_summary"]["row_mae_log2_median"], "{:.3f}", SRC_BAT, "strains.saureus.model_summary.row_mae_log2_median", "BATTLE-AMP 14 predictors, S. aureus")
+    put("BatSaureusGroupMedMAE", bs["model_summary"]["group_mean_mae_log2_median"], "{:.3f}", SRC_BAT, "strains.saureus.model_summary.group_mean_mae_log2_median", "BATTLE-AMP 14 predictors, S. aureus")
+    put("BatEcoliTruthMatch", 100 * bme["truth_mic_ugml_exact_within1pct"], "{:.1f}", SRC_BAT, "strains.ecoli.models.mbc-attention.truth_mic_ugml_exact_within1pct", "BATTLE-AMP matched E. coli unique sequences")
+    put("BatSaureusTruthMatch", 100 * bms["truth_mic_ugml_exact_within1pct"], "{:.1f}", SRC_BAT, "strains.saureus.models.mbc-attention.truth_mic_ugml_exact_within1pct", "BATTLE-AMP matched S. aureus unique sequences")
+    put("BatEcoliSeq", bme["n_matched_sequences"], "{:,}", SRC_BAT, "strains.ecoli.models.mbc-attention.n_matched_sequences", "BATTLE-AMP matched E. coli unique sequences")
+    put("BatSaureusSeq", bms["n_matched_sequences"], "{:,}", SRC_BAT, "strains.saureus.models.mbc-attention.n_matched_sequences", "BATTLE-AMP matched S. aureus unique sequences")
+    # DRAMP schema audit
+    put("DrampRows", dramp["source"]["n_rows"], "{:,}", SRC_DR, "source.n_rows", "DRAMP 4.0 general entries")
+    put("DrampCols", dramp["source"]["n_columns"], "{}", SRC_DR, "source.n_columns", "DRAMP 4.0 general entries")
+    put("DrampCondCols", len(dramp["structured_condition_columns"]), "{}", SRC_DR, "structured_condition_columns", "DRAMP 4.0 general entries")
+    put("DrampMicCols", len(dramp["structured_mic_columns"]), "{}", SRC_DR, "structured_mic_columns", "DRAMP 4.0 general entries")
+    put("DrampExactText", dramp["row_counts_any_text_field"]["MIC= (exact)"], "{:,}", SRC_DR, "row_counts_any_text_field['MIC= (exact)']", "DRAMP 4.0 general entries, free text")
+    # dedup sensitivity
+    put("DedupDropped", dedup["rows_dropped_exact_duplicate"], "{:,}", SRC_DD, "rows_dropped_exact_duplicate", "full snapshot, exact-duplicate rows")
+    put("DedupRawRows", dedup["dedup_disabled"]["n_exact_rows"], "{:,}", SRC_DD, "dedup_disabled.n_exact_rows", "exact-point rows with exact duplicates retained")
+    put("DedupRawContrastTwo", 100 * dedup["dedup_disabled"]["condition_contrast"]["frac_ge_twofold"], "{:.1f}", SRC_DD, "dedup_disabled.condition_contrast.frac_ge_twofold", "exact duplicates retained")
+    put("DedupRawContrastFour", 100 * dedup["dedup_disabled"]["condition_contrast"]["frac_ge_fourfold"], "{:.1f}", SRC_DD, "dedup_disabled.condition_contrast.frac_ge_fourfold", "exact duplicates retained")
+    put("DedupRawSameTwo", 100 * dedup["dedup_disabled"]["no_detected_contrast"]["frac_ge_twofold"], "{:.1f}", SRC_DD, "dedup_disabled.no_detected_contrast.frac_ge_twofold", "exact duplicates retained")
+    put("DedupRawSameFour", 100 * dedup["dedup_disabled"]["no_detected_contrast"]["frac_ge_fourfold"], "{:.1f}", SRC_DD, "dedup_disabled.no_detected_contrast.frac_ge_fourfold", "exact duplicates retained")
+    put("DedupExactRows", dedup["dedup_disabled"]["n_exact_rows"] - dedup["dedup_applied"]["n_exact_rows"], "{:,}", SRC_DD, "derived: dedup_disabled.n_exact_rows - dedup_applied.n_exact_rows", "exact-point rows recovered when dedup disabled")
+    # benchmark package
+    put("BenchRows", benchpkg["n_confirmatory_rows"], "{:,}", SRC_BP, "n_confirmatory_rows", "frozen benchmark package")
+    put("BenchGroups", benchpkg["n_confirmatory_groups"], "{:,}", SRC_BP, "n_confirmatory_groups", "frozen benchmark package")
+    put("BenchStudies", benchpkg["n_study_disjoint_components"], "{:,}", SRC_BP, "n_study_disjoint_components", "frozen benchmark package")
+    put("BenchCompositeIDs", benchpkg["n_study_disjoint_composite_ids"], "{:,}", SRC_BP, "n_study_disjoint_composite_ids", "frozen benchmark package")
+    put("BenchTauRtwo", benchpkg["kendall_tau"]["R1_vs_R2"], "{:.2f}", SRC_BP, "kendall_tau.R1_vs_R2", "ranking of 6 non-constant models across benchmark regimes")
+    put("BenchTauRthree", benchpkg["kendall_tau"]["R1_vs_R3"], "{:.2f}", SRC_BP, "kendall_tau.R1_vs_R3", "ranking of 6 non-constant models across benchmark regimes")
+    put("BenchTauRtwoRthree", benchpkg["kendall_tau"]["R2_vs_R3"], "{:.2f}", SRC_BP, "kendall_tau.R2_vs_R3", "ranking of 6 non-constant models across benchmark regimes")
+    # QMAP external benchmark rescore
+    qs = qmap["summary"]; qc = qmap["split0_condition_resolved"]
+    put("QmapPccMean", qs["pearson_r_mean"], "{:.3f}", SRC_QM, "summary.pearson_r_mean", "QMAP E. coli benchmark, 5 splits")
+    put("QmapPccMin", qs["pearson_r_min"], "{:.3f}", SRC_QM, "summary.pearson_r_min", "QMAP E. coli benchmark, 5 splits")
+    put("QmapPccMax", qs["pearson_r_max"], "{:.3f}", SRC_QM, "summary.pearson_r_max", "QMAP E. coli benchmark, 5 splits")
+    put("QmapMaeMean", qs["mae_log10_mean"], "{:.3f}", SRC_QM, "summary.mae_log10_mean", "QMAP E. coli benchmark, 5 splits")
+    put("QmapMatchedSeq", qc["n_matched_sequences"], "{:,}", SRC_QM, "split0_condition_resolved.n_matched_sequences", "QMAP split 0 matched subset")
+    put("QmapMatchedRows", qc["n_exact_point_rows"], "{:,}", SRC_QM, "split0_condition_resolved.n_exact_point_rows", "QMAP split 0 matched subset")
+    put("QmapAggPcc", qc["pcc_aggregated_qmap_label_vs_pred"], "{:.3f}", SRC_QM, "split0_condition_resolved.pcc_aggregated_qmap_label_vs_pred", "QMAP split 0 matched subset")
+    put("QmapAggMae", qc["mae_aggregated_qmap_label"], "{:.3f}", SRC_QM, "split0_condition_resolved.mae_aggregated_qmap_label", "QMAP split 0 matched subset")
+    put("QmapRowPcc", qc["pcc_condition_resolved_row_label_vs_pred"], "{:.3f}", SRC_QM, "split0_condition_resolved.pcc_condition_resolved_row_label_vs_pred", "QMAP split 0 matched subset")
+    put("QmapRowMae", qc["mae_condition_resolved_row_label"], "{:.3f}", SRC_QM, "split0_condition_resolved.mae_condition_resolved_row_label", "QMAP split 0 matched subset")
+    put("QmapRowMeanPcc", qc["pcc_matched_row_mean_vs_qmap_label"], "{:.3f}", SRC_QM, "split0_condition_resolved.pcc_matched_row_mean_vs_qmap_label", "QMAP split 0 matched subset")
+    put("QmapTestZero", qmap["splits"][0]["n_test"], "{:,}", SRC_QM, "splits[0].n_test", "QMAP split 0 E. coli benchmark")
+    put("QmapMatchPct", 100 * qc["n_matched_sequences"] / qmap["splits"][0]["n_test"], "{:.1f}", SRC_QM, "derived: n_matched_sequences/n_test", "QMAP split 0 matched subset")
+    put("QmapRowDiffMae", qc["mae_matched_row_mean_vs_qmap_label"], "{:.3f}", SRC_QM, "split0_condition_resolved.mae_matched_row_mean_vs_qmap_label", "QMAP split 0 matched subset")
+    put("SidNullMean", sidnull["null_mean"], "{:.3f}", SRC_SN, "null_mean", "capacity-matched study-ID permutation null")
+    put("SidNullQN", sidnull["null_q95"], "{:.3f}", SRC_SN, "null_q95", "capacity-matched study-ID permutation null")
+    put("SidNullP", sidnull["p_empirical"], "{:.3f}", SRC_SN, "p_empirical", "capacity-matched study-ID permutation null")
+    # ESM-2 650M embedding model (fixed alpha=10, primary split)
+    e6 = esm650["splits"]["primary"]
+    put("EsmSixMone", e6["M1_esm_mae"], "{:.3f}", SRC_E650, "splits.primary.M1_esm_mae", POP_P)
+    put("EsmSixMtwo", e6["M2_esm_mae"], "{:.3f}", SRC_E650, "splits.primary.M2_esm_mae", POP_P)
+    put("EsmSixDelta", e6["delta_mae_M1_minus_M2"], "{:.4f}", SRC_E650, "splits.primary.delta_mae_M1_minus_M2", POP_P)
+    put("EsmSixLo", e6["bootstrap"]["delta_mae"]["ci_lo"], "{:.4f}", SRC_E650, "splits.primary.bootstrap.delta_mae.ci_lo", POP_P)
+    put("EsmSixHi", e6["bootstrap"]["delta_mae"]["ci_hi"], "{:.4f}", SRC_E650, "splits.primary.bootstrap.delta_mae.ci_hi", POP_P)
+    put("EsmSixConc", e6["M2_esm_concordance"], "{:.3f}", SRC_E650, "splits.primary.M2_esm_concordance", POP_P)
+    put("EsmSixConcLo", e6["bootstrap"]["M2_concordance"]["ci_lo"], "{:.3f}", SRC_E650, "splits.primary.bootstrap.M2_concordance.ci_lo", POP_P)
+    put("EsmSixConcHi", e6["bootstrap"]["M2_concordance"]["ci_hi"], "{:.3f}", SRC_E650, "splits.primary.bootstrap.M2_concordance.ci_hi", POP_P)
+    put("EsmSixPctThr", 100 * e6["delta_mae_M1_minus_M2"] / 0.10, "{:.1f}", SRC_E650, "derived: 100*delta/0.10", POP_P)
     # O4 study-disjoint split and ACR bootstrap
-    put("SdjStudies", sdis["n_studies"], "{:,}", SRC_SD, "n_studies", "confirmatory pool, study-disjoint split")
+    put("SdjStudies", sdis["n_studies"], "{:,}", SRC_SD, "n_studies", "confirmatory pool, publication components (study-disjoint split)")
+    put("SdjCompositeIDs", sdis["n_composite_study_ids"], "{:,}", SRC_SD, "n_composite_study_ids", "confirmatory pool, composite study IDs")
+    put("SdjMerged", sdis["n_components_merging_studies"], "{:,}", SRC_SD, "n_components_merging_studies", "publication components merging composite study IDs")
+    put("SdjMergedRows", sdis["n_rows_in_merged_components"], "{:,}", SRC_SD, "n_rows_in_merged_components", "rows in publication components merging composite study IDs")
     put("SdjPairsSame", sdis["n_pairs_same_fold"], "{:,}", SRC_SD, "n_pairs_same_fold", "study-disjoint split")
     put("SdjPairsCross", sdis["n_pairs_cross_fold"], "{:,}", SRC_SD, "n_pairs_cross_fold", "study-disjoint split")
     put("SdjEval", sdis["descriptor_ridge"]["n_pairs_evaluable"], "{:,}", SRC_SD, "descriptor_ridge.n_pairs_evaluable", "study-disjoint split")
+    put("SdjObsTies", sdis["descriptor_ridge"]["bootstrap"]["M2_concordance"]["n_obs_tied"], "{:,}", SRC_SD, "descriptor_ridge.bootstrap.M2_concordance.n_obs_tied", "study-disjoint split")
     dr = sdis["descriptor_ridge"]; er = sdis["esm_ridge"]
     put("SdjRidgeMone", dr["M1_mae"], "{:.3f}", SRC_SD, "descriptor_ridge.M1_mae", "study-disjoint split")
     put("SdjRidgeMtwo", dr["M2_mae"], "{:.3f}", SRC_SD, "descriptor_ridge.M2_mae", "study-disjoint split")
@@ -413,9 +546,9 @@ Exact-point contrast pairs & \PairsAll & \DevPairs & \PoolPairs \\
 Population & Pairs & $\geq 2$-fold (\%) & $\geq 4$-fold (\%) & Median $|\log_2|$ & Band moves & Band (\%) \\
 \midrule
 Full set, condition contrast & \PairsAll & \KillTwoPct\ [\KillTwoLo, \KillTwoHi] & \KillFourPct\ [\KillFourLo, \KillFourHi] & \KillMedian & \KillBandMoves & \KillBandPct\ [\KillBandLo, \KillBandHi] \\
-Full set, same condition & \SamePairs & \SameTwoPct\ [\SameTwoLo, \SameTwoHi] & \SameFourPct\ [\SameFourLo, \SameFourHi] & \SameMedian & -- & -- \\
+Full set, no detected contrast & \SamePairs & \SameTwoPct\ [\SameTwoLo, \SameTwoHi] & \SameFourPct\ [\SameFourLo, \SameFourHi] & \SameMedian & -- & -- \\
 Confirmatory pool, condition contrast & \PoolPairs & \PoolTwoPct\ [\PoolTwoLo, \PoolTwoHi] & \PoolFourPct\ [\PoolFourLo, \PoolFourHi] & \PoolMedian & \PoolBandMoves & \PoolBandPct\ [\PoolBandLo, \PoolBandHi] \\
-Confirmatory pool, same condition & \PoolSamePairs & \PoolSameTwoPct\ [\PoolSameTwoLo, \PoolSameTwoHi] & \PoolSameFourPct\ [\PoolSameFourLo, \PoolSameFourHi] & \PoolSameMedian & -- & -- \\
+Confirmatory pool, no detected contrast & \PoolSamePairs & \PoolSameTwoPct\ [\PoolSameTwoLo, \PoolSameTwoHi] & \PoolSameFourPct\ [\PoolSameFourLo, \PoolSameFourHi] & \PoolSameMedian & -- & -- \\
 \bottomrule
 \end{tabular}
 """)
@@ -442,6 +575,7 @@ S2 tie-excluded concordance & \StwoConc & \StwoScored\ scored pairs \\
 S3 within-group $R^2$ (M1 / M2) & \SthreeRtwoMone\ / \SthreeRtwoMtwo & multi-row groups \\
 S4 ACR $\Delta$MAE all / multi-row & \SfourAcrDeltaAll\ / \SfourAcrDeltaMulti & multi-row M1 \SfourAcrMoneMultiMAE\ $\to$ ACR \SfourAcrMtwoMAE \\
 S4 ACR concordance / $R^2$ & \SfourAcrConc\ / \SfourAcrRtwo & descriptive reference model \\
+S4 ACR multi-row / concordance 95\% CI & \AcrDeltaLo--\AcrDeltaHi & \AcrConcLo--\AcrConcHi \\
 S5 study-ID boundary $\Delta$MAE & \SfiveStudyDelta & M1+study MAE \SfiveStudyMAE; concordance \SfiveStudyConc \\
 S6 naive-vs-nested TE bias & \SsixBias & naive MAE \SsixNaiveMAE\ vs nested \SsixNestedMAE \\
 S8 permutation null $\Delta$MAE & \SeightNullDeltaMean & q95 \SeightNullDeltaQ; $p$ \SeightNullDeltaP \\
@@ -462,6 +596,9 @@ R2 aggregated labels: ESM-2 & \AggMoneEsmMAE\ / \AggMtwoEsmMAE & $\Delta$MAE \Ag
 R3 standard-condition subset & \FiltRows\ rows, \FiltGroups\ groups & \FiltPairs\ pairs (\FiltEval\ evaluable); $\geq$2-fold \FiltTwoPct\%, $\geq$4-fold \FiltFourPct\% \\
 R3 full-trained models on subset & Ridge \FiltDeltaRidge; ESM \FiltDeltaEsm; HistGBM \FiltDeltaHist & HistGBM concordance \FiltConcHist; ESM concordance \FiltConcEsm \\
 R3 retrained on subset & Ridge $\Delta$MAE \FiltRetrainRidgeDelta; ESM \FiltRetrainEsmDelta & concordance Ridge \FiltRetrainRidgeConc; ESM \FiltRetrainEsmConc \\
+Mixed model (ML), M1 / M2 fixed & \MixMoneMAE\ / \MixMtwoMAE & LRT \MixLR; group variance \MixGroupVar; OOF concordance \MixOOFConc \\
+BATTLE-AMP frozen predictors, matched rows & \BatModels\ models; best \BatEcoliBestMAE\ / \BatSaureusBestMAE & median row MAE \BatEcoliRowMedMAE\ / \BatSaureusRowMedMAE; all tie concordance \\
+Benchmark package (\BenchRows\ rows) & $\tau$ R1--R2 \BenchTauRtwo; R1--R3 \BenchTauRthree & frozen folds, baseline predictions and metadata \\
 \bottomrule
 \end{tabular}
 """)
@@ -495,13 +632,13 @@ Mass units & \MassSharePct \\
     err_s = [[vals_s[0] - 100 * ss["ge1_ci95"][0], vals_s[1] - 100 * ss["ge2_ci95"][0]],
              [100 * ss["ge1_ci95"][1] - vals_s[0], 100 * ss["ge2_ci95"][1] - vals_s[1]]]
     b1 = ax.bar(x - w / 2, vals_c, w, yerr=err_c, capsize=3, color="#4C72B0", label=f"condition contrast (n={sc['n_pairs']:,})")
-    b2 = ax.bar(x + w / 2, vals_s, w, yerr=err_s, capsize=3, color="#DD8452", label=f"same condition (n={ss['n_pairs']:,})")
+    b2 = ax.bar(x + w / 2, vals_s, w, yerr=err_s, capsize=3, color="#DD8452", label=f"no detected contrast (n={ss['n_pairs']:,})")
     for bars in (b1, b2):
         for r in bars:
             ax.text(r.get_x() + r.get_width() / 2, r.get_height() + 2.5, f"{r.get_height():.1f}", ha="center", fontsize=7)
     ax.set_xticks(x)
     ax.set_xticklabels(["at least 2-fold", "at least 4-fold"])
-    ax.set_ylabel("Contrast pairs (%)")
+    ax.set_ylabel("Within-group pairs (%)")
     ax.set_ylim(0, 100)
     ax.legend(fontsize=6.5, frameon=False, loc="upper right")
     fig.tight_layout()
@@ -512,7 +649,7 @@ Mass units & \MassSharePct \\
     fig, axes = plt.subplots(1, 2, figsize=(6.6, 2.6))
     mae_items = [
         ("Ridge M2 (primary H2a)", pr["delta_mae"], pbt["delta_mae"]["ci_lo"], pbt["delta_mae"]["ci_hi"], "o"),
-        ("Ridge M2, contrast rows (S1)", s1["observed"], s1["ci_lo"], s1["ci_hi"], "o"),
+        ("Ridge M2, multi-row rows (S1)", s1["observed"], s1["ci_lo"], s1["ci_hi"], "o"),
         ("HistGBM M2 (secondary)", prh["delta_mae"], hbt["delta_mae"]["ci_lo"], hbt["delta_mae"]["ci_hi"], "s"),
         ("ESM-2 M2 (post-H2)", ep["delta_mae_M1_minus_M2"], ep["bootstrap"]["delta_mae"]["ci_lo"], ep["bootstrap"]["delta_mae"]["ci_hi"], "o"),
         ("ACR, multi-row (S4)", s4["multi_row_groups"]["delta_mae_M1_minus_ACR"], None, None, "D"),
