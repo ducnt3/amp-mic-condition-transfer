@@ -10,6 +10,7 @@ import sys
 import time
 from pathlib import Path
 
+import argparse
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import Ridge
@@ -27,6 +28,9 @@ OUT = PROJECT / "results" / "verified" / "confirmatory-2026-12-29" / "study-id-n
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--permutations", type=int, default=50)
+    args = ap.parse_args()
     t0 = time.time()
     df = load_rows()
     vocab = load_vocab()
@@ -46,7 +50,7 @@ def main() -> int:
     groups = group_study.index.to_numpy()
     studies = group_study.to_numpy()
     rng = np.random.default_rng(20261231)
-    n_perm = 50
+    n_perm = args.permutations
     null = []
     Xblind = base.X[base.blind_cols].to_numpy(float)
     for it in range(n_perm):
@@ -69,7 +73,7 @@ def main() -> int:
             preds[va] = model.predict(sc.transform(B))
         null.append(float(mae(base.y, p1) - mae(base.y, preds)))
     arr = np.array(null)
-    out = {"description": "post-H2 capacity-matched null: study labels permuted across peptide-strain groups (50 permutations, seed 20261231), M1 + pseudo-study target encoding with M1 fold alpha",
+    out = {"description": f"post-H2 capacity-matched null: study labels permuted across peptide-strain groups ({n_perm} permutations, seed 20261231), M1 + pseudo-study target encoding with M1 fold alpha",
            "observed_study_id_delta_mae": obs_delta, "null_mean": float(arr.mean()), "null_sd": float(arr.std()),
            "null_q95": float(np.quantile(arr, 0.95)), "n_permutations": n_perm,
            "p_empirical": float((1 + np.sum(arr >= obs_delta)) / (n_perm + 1)),

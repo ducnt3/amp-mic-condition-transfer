@@ -100,6 +100,7 @@ def main() -> int:
                 continue
             # BATTLE-AMP cache units are ug/ml (benchmark_unit default); convert predicted MIC to uM
             m["pred_log2"] = np.log2(m["pred_mic_ugml"] * 1000.0 / m["mw"])
+            m["truth_ok"] = np.isclose(m["MICn"].to_numpy(float), m["mic_ugml"].to_numpy(float), rtol=0.01, atol=1e-3)
             y = m["mic_uM"].to_numpy(float)
             ylog = np.log2(y)
             pred = m["pred_log2"].to_numpy(float)
@@ -110,6 +111,10 @@ def main() -> int:
             # constant prediction within group => predicted tie for every pair
             corr, _ = spearmanr(ylog, pred)
             gcorr, _ = spearmanr(np.log2(g["y"].to_numpy(float)), g["pred_log2"].to_numpy(float))
+            gm_ok = m[m["truth_ok"]].groupby("group_key").agg(y=("mic_uM", "mean")).reset_index()
+            gp_ok = m[m["truth_ok"]].groupby("group_key")["pred_log2"].first().reset_index()
+            gok = gm_ok.merge(gp_ok, on="group_key")
+            gm_mae_ok = mae(np.log2(gok["y"].to_numpy(float)), gok["pred_log2"].to_numpy(float)) if len(gok) else None
             seq_m = m.drop_duplicates("seq_up")
             truth_match = np.isclose(seq_m["MICn"].to_numpy(float), seq_m["mic_ugml"].to_numpy(float),
                                      rtol=0.01, atol=1e-3)
@@ -123,6 +128,10 @@ def main() -> int:
                 "row_mae_mic_uM": mae(y, 2.0 ** pred),
                 "group_mean_mae_log2_uM": mae(np.log2(g["y"].to_numpy(float)), g["pred_log2"].to_numpy(float)),
                 "row_spearman": float(corr), "group_mean_spearman": float(gcorr),
+                "n_rows_truth_concordant": int(m["truth_ok"].sum()),
+                "frac_rows_truth_concordant": float(m["truth_ok"].mean()),
+                "row_mae_log2_uM_truth_concordant": mae(ylog[m["truth_ok"].to_numpy()], pred[m["truth_ok"].to_numpy()]) if m["truth_ok"].any() else None,
+                "group_mean_mae_log2_uM_truth_concordant": gm_mae_ok,
                 "within_group_concordance": 0.5 if len(pairs) else None,
                 "cache_sha256": sha(cp),
             }

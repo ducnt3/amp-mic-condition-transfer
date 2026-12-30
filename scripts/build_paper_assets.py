@@ -76,6 +76,7 @@ def main() -> int:
     dramp = json.loads((CONF / "dramp-schema-audit.json").read_text())
     benchpkg = json.loads((CONF / "benchmark-package.json").read_text())
     dedup = json.loads((CONF / "dedup-sensitivity.json").read_text())
+    sdclean = json.loads((CONF / "study-disjoint-clean-sensitivity.json").read_text())
 
     SRC_P, SRC_S, SRC_A = CONF / "primary-metrics.json", CONF / "secondary-split-metrics.json", CONF / "secondary-analyses.json"
     SRC_K, SRC_G, SRC_R = DESIGN / "kill-test-results.json", DESIGN / "g3-artifacts.json", DESIGN / "parsed-row-summary.json"
@@ -91,6 +92,7 @@ def main() -> int:
     SRC_DR = CONF / "dramp-schema-audit.json"
     SRC_BP = CONF / "benchmark-package.json"
     SRC_DD = CONF / "dedup-sensitivity.json"
+    SRC_SDC = CONF / "study-disjoint-clean-sensitivity.json"
     POP_P = "primary confirmatory split, 77,278 out-of-fold exact-point rows"
     POP_S = "secondary confirmatory split (peptide key), 77,278 out-of-fold exact-point rows"
     POP_H1 = "full snapshot, 96,604 exact-point rows"
@@ -231,6 +233,14 @@ def main() -> int:
     put("MedCfuDiffFour", 100 * dmed["observed_ge2_diff"], "{:.1f}", SRC_SC, "full_exact_point.contrast_minus_same_condition_med_cfu.observed_ge2_diff", "contrast minus same-condition, medium+cfu recorded")
     put("MedCfuDiffFourLo", 100 * dmed["ge2_diff_ci95"][0], "{:.1f}", SRC_SC, "full_exact_point.contrast_minus_same_condition_med_cfu.ge2_diff_ci95[0]", "contrast minus same-condition, medium+cfu recorded")
     put("MedCfuDiffFourHi", 100 * dmed["ge2_diff_ci95"][1], "{:.1f}", SRC_SC, "full_exact_point.contrast_minus_same_condition_med_cfu.ge2_diff_ci95[1]", "contrast minus same-condition, medium+cfu recorded")
+    for nm, key in (("", "full_exact_point"), ("Pool", "confirmatory_pool")):
+        dd = same[key]["contrast_minus_same_condition"]
+        put(f"{nm}DiffTwo", 100 * dd["observed_ge1_diff"], "{:.1f}", SRC_SC, f"{key}.contrast_minus_same_condition.observed_ge1_diff", "contrast minus no-detected-contrast pairs")
+        put(f"{nm}DiffTwoLo", 100 * dd["ge1_diff_ci95"][0], "{:.1f}", SRC_SC, f"{key}.contrast_minus_same_condition.ge1_diff_ci95[0]", "contrast minus no-detected-contrast pairs")
+        put(f"{nm}DiffTwoHi", 100 * dd["ge1_diff_ci95"][1], "{:.1f}", SRC_SC, f"{key}.contrast_minus_same_condition.ge1_diff_ci95[1]", "contrast minus no-detected-contrast pairs")
+        put(f"{nm}DiffFour", 100 * dd["observed_ge2_diff"], "{:.1f}", SRC_SC, f"{key}.contrast_minus_same_condition.observed_ge2_diff", "contrast minus no-detected-contrast pairs")
+        put(f"{nm}DiffFourLo", 100 * dd["ge2_diff_ci95"][0], "{:.1f}", SRC_SC, f"{key}.contrast_minus_same_condition.ge2_diff_ci95[0]", "contrast minus no-detected-contrast pairs")
+        put(f"{nm}DiffFourHi", 100 * dd["ge2_diff_ci95"][1], "{:.1f}", SRC_SC, f"{key}.contrast_minus_same_condition.ge2_diff_ci95[1]", "contrast minus no-detected-contrast pairs")
     # post-H2 ESM-2 embedding models and benchmark rescore
     ep = esm["splits"]["primary"]; es = esm["splits"]["secondary"]
     put("EsmMoneMAE", ep["M1_esm_mae"], "{:.3f}", SRC_ESM, "splits.primary.M1_esm_mae", POP_P)
@@ -327,6 +337,10 @@ def main() -> int:
     put("BatSaureusTruthMatch", 100 * bms["truth_mic_ugml_exact_within1pct"], "{:.1f}", SRC_BAT, "strains.saureus.models.mbc-attention.truth_mic_ugml_exact_within1pct", "BATTLE-AMP matched S. aureus unique sequences")
     put("BatEcoliSeq", bme["n_matched_sequences"], "{:,}", SRC_BAT, "strains.ecoli.models.mbc-attention.n_matched_sequences", "BATTLE-AMP matched E. coli unique sequences")
     put("BatSaureusSeq", bms["n_matched_sequences"], "{:,}", SRC_BAT, "strains.saureus.models.mbc-attention.n_matched_sequences", "BATTLE-AMP matched S. aureus unique sequences")
+    put("BatEcoliDiscordPct", 100 * (1 - bme["frac_rows_truth_concordant"]), "{:.1f}", SRC_BAT, "strains.ecoli.models.mbc-attention.frac_rows_truth_concordant", "BATTLE-AMP matched E. coli rows with cached truth >1% from joined row")
+    put("BatSaureusDiscordPct", 100 * (1 - bms["frac_rows_truth_concordant"]), "{:.1f}", SRC_BAT, "strains.saureus.models.mbc-attention.frac_rows_truth_concordant", "BATTLE-AMP matched S. aureus rows with cached truth >1% from joined row")
+    put("BatEcoliOkBestMAE", min(x["row_mae_log2_uM_truth_concordant"] for x in be["models"].values() if x.get("row_mae_log2_uM_truth_concordant") is not None), "{:.3f}", SRC_BAT, "strains.ecoli.models.*.row_mae_log2_uM_truth_concordant min", "BATTLE-AMP truth-concordant subset")
+    put("BatSaureusOkBestMAE", min(x["row_mae_log2_uM_truth_concordant"] for x in bs["models"].values() if x.get("row_mae_log2_uM_truth_concordant") is not None), "{:.3f}", SRC_BAT, "strains.saureus.models.*.row_mae_log2_uM_truth_concordant min", "BATTLE-AMP truth-concordant subset")
     # DRAMP schema audit
     put("DrampRows", dramp["source"]["n_rows"], "{:,}", SRC_DR, "source.n_rows", "DRAMP 4.0 general entries")
     put("DrampCols", dramp["source"]["n_columns"], "{}", SRC_DR, "source.n_columns", "DRAMP 4.0 general entries")
@@ -341,6 +355,13 @@ def main() -> int:
     put("DedupRawSameTwo", 100 * dedup["dedup_disabled"]["no_detected_contrast"]["frac_ge_twofold"], "{:.1f}", SRC_DD, "dedup_disabled.no_detected_contrast.frac_ge_twofold", "exact duplicates retained")
     put("DedupRawSameFour", 100 * dedup["dedup_disabled"]["no_detected_contrast"]["frac_ge_fourfold"], "{:.1f}", SRC_DD, "dedup_disabled.no_detected_contrast.frac_ge_fourfold", "exact duplicates retained")
     put("DedupExactRows", dedup["dedup_disabled"]["n_exact_rows"] - dedup["dedup_applied"]["n_exact_rows"], "{:,}", SRC_DD, "derived: dedup_disabled.n_exact_rows - dedup_applied.n_exact_rows", "exact-point rows recovered when dedup disabled")
+    ddiff = dedup["dedup_disabled"]["contrast_minus_no_detected_contrast"]
+    put("DedupDiffTwo", 100 * ddiff["observed_ge1_diff"], "{:.1f}", SRC_DD, "dedup_disabled.contrast_minus_no_detected_contrast.observed_ge1_diff", "duplicates retained")
+    put("DedupDiffTwoLo", 100 * ddiff["ge1_diff_ci95"][0], "{:.1f}", SRC_DD, "dedup_disabled.contrast_minus_no_detected_contrast.ge1_diff_ci95[0]", "duplicates retained")
+    put("DedupDiffTwoHi", 100 * ddiff["ge1_diff_ci95"][1], "{:.1f}", SRC_DD, "dedup_disabled.contrast_minus_no_detected_contrast.ge1_diff_ci95[1]", "duplicates retained")
+    put("DedupDiffFour", 100 * ddiff["observed_ge2_diff"], "{:.1f}", SRC_DD, "dedup_disabled.contrast_minus_no_detected_contrast.observed_ge2_diff", "duplicates retained")
+    put("DedupDiffFourLo", 100 * ddiff["ge2_diff_ci95"][0], "{:.1f}", SRC_DD, "dedup_disabled.contrast_minus_no_detected_contrast.ge2_diff_ci95[0]", "duplicates retained")
+    put("DedupDiffFourHi", 100 * ddiff["ge2_diff_ci95"][1], "{:.1f}", SRC_DD, "dedup_disabled.contrast_minus_no_detected_contrast.ge2_diff_ci95[1]", "duplicates retained")
     # benchmark package
     put("BenchRows", benchpkg["n_confirmatory_rows"], "{:,}", SRC_BP, "n_confirmatory_rows", "frozen benchmark package")
     put("BenchGroups", benchpkg["n_confirmatory_groups"], "{:,}", SRC_BP, "n_confirmatory_groups", "frozen benchmark package")
@@ -368,6 +389,7 @@ def main() -> int:
     put("SidNullMean", sidnull["null_mean"], "{:.3f}", SRC_SN, "null_mean", "capacity-matched study-ID permutation null")
     put("SidNullQN", sidnull["null_q95"], "{:.3f}", SRC_SN, "null_q95", "capacity-matched study-ID permutation null")
     put("SidNullP", sidnull["p_empirical"], "{:.3f}", SRC_SN, "p_empirical", "capacity-matched study-ID permutation null")
+    put("SidNullN", sidnull["n_permutations"], "{:,}", SRC_SN, "n_permutations", "capacity-matched study-ID permutation null")
     # ESM-2 650M embedding model (fixed alpha=10, primary split)
     e6 = esm650["splits"]["primary"]
     put("EsmSixMone", e6["M1_esm_mae"], "{:.3f}", SRC_E650, "splits.primary.M1_esm_mae", POP_P)
@@ -409,6 +431,13 @@ def main() -> int:
     put("SdjEsmConcHi", er["bootstrap"]["M2_concordance"]["ci_hi"], "{:.3f}", SRC_SD, "esm_ridge.bootstrap.M2_concordance.ci_hi", "study-disjoint split")
     put("SdjRidgeIncrease", sdis["comparison_to_primary_group_split"]["descriptor_M1_mae_increase"], "{:.3f}", SRC_SD, "comparison.descriptor_M1_mae_increase", "study-disjoint split")
     put("SdjEsmIncrease", sdis["comparison_to_primary_group_split"]["esm_M1_mae_increase"], "{:.3f}", SRC_SD, "comparison.esm_M1_mae_increase", "study-disjoint split")
+    put("SdjCleanRows", sdclean["n_rows_retained"], "{:,}", SRC_SDC, "n_rows_retained", "study-disjoint clean sensitivity")
+    put("SdjCleanExcluded", sdclean["n_rows_excluded"], "{:,}", SRC_SDC, "n_rows_excluded", "study-disjoint clean sensitivity")
+    put("SdjCleanExcludedPct", sdclean["n_rows_excluded_pct"], "{:.1f}", SRC_SDC, "n_rows_excluded_pct", "study-disjoint clean sensitivity")
+    put("SdjCleanRidgeDelta", sdclean["families"]["descriptor_ridge"]["delta_mae"], "{:.4f}", SRC_SDC, "families.descriptor_ridge.delta_mae", "study-disjoint clean sensitivity")
+    put("SdjCleanEsmDelta", sdclean["families"]["esm_ridge"]["delta_mae"], "{:.4f}", SRC_SDC, "families.esm_ridge.delta_mae", "study-disjoint clean sensitivity")
+    put("SdjCleanRidgeConc", sdclean["families"]["descriptor_ridge"]["M2_concordance"], "{:.3f}", SRC_SDC, "families.descriptor_ridge.M2_concordance", "study-disjoint clean sensitivity")
+    put("SdjCleanEsmConc", sdclean["families"]["esm_ridge"]["M2_concordance"], "{:.3f}", SRC_SDC, "families.esm_ridge.M2_concordance", "study-disjoint clean sensitivity")
     put("AcrDeltaLo", acrb["multi_row_delta_mae"]["ci_lo"], "{:.4f}", SRC_AB, "multi_row_delta_mae.ci_lo", "ACR multi-row, primary split")
     put("AcrDeltaHi", acrb["multi_row_delta_mae"]["ci_hi"], "{:.4f}", SRC_AB, "multi_row_delta_mae.ci_hi", "ACR multi-row, primary split")
     put("AcrConcLo", acrb["acr_concordance"]["ci_lo"], "{:.3f}", SRC_AB, "acr_concordance.ci_lo", "ACR, primary split")

@@ -23,7 +23,7 @@ Balanced 5-fold group cross-validation on `group_key` (seed 20261229): all rows 
 
 - **R2 group-mean labels**: average target and predictions within each peptide--strain group. Values are on the group-mean population and are not directly comparable to row-level R1 values.
 - **R3 standard-condition filter**: medium in {MHB, CAMHB}, CFU in [1e5, 1e6], salt empty, pH missing. Evaluate full-trained and retrained models.
-- **Study-disjoint split**: 5 folds grouped by `study_id`; rows of a study stay in one fold; concordance uses only contrast pairs whose rows fall in the same held-out fold.
+- **Study-disjoint split**: 5 folds grouped by publication component (`study_id` strings merged when they share any PubMed/identifier token); all rows of a component stay in one fold; concordance uses only contrast pairs whose rows fall in the same held-out fold and uncertainty resamples publication components.
 - **Published predictors**: BATTLE-AMP frozen supplementary predictions are sequence-only; rescoring requires matching sequence order from BATTLE-AMP's filtered strain tables and is a protocol audit, not independent validation.
 
 ## Uncertainty and reporting

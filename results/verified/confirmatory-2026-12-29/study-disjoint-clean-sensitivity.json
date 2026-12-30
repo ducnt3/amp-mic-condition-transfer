@@ -1,0 +1,24 @@
+{
+ "description": "post-freeze sensitivity for study-disjoint split excluding groups represented in both training and test (groups wholly in one fold only)",
+ "families": {
+  "descriptor_ridge": {
+   "M1_mae": 1.7944686760392627,
+   "M2_concordance": 0.5456365092073658,
+   "M2_mae": 1.7939487406336754,
+   "delta_mae": 0.0005199354055873684,
+   "n_evaluable": 3747
+  },
+  "esm_ridge": {
+   "M1_mae": 1.7410435291637185,
+   "M2_concordance": 0.5883373365358954,
+   "M2_mae": 1.7394530910880102,
+   "delta_mae": 0.0015904380757083558,
+   "n_evaluable": 3747
+  }
+ },
+ "n_groups_retained": 68251,
+ "n_pairs_same_fold": 4345,
+ "n_rows_excluded": 1648,
+ "n_rows_excluded_pct": 2.132560366469116,
+ "n_rows_retained": 75630
+}

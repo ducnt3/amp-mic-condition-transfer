@@ -1,10 +1,10 @@
 {
- "description": "post-H2 capacity-matched null: study labels permuted across peptide-strain groups (50 permutations, seed 20261231), M1 + pseudo-study target encoding with M1 fold alpha",
- "n_permutations": 50,
- "null_mean": -0.19107780622815046,
- "null_q95": -0.188521739454438,
- "null_sd": 0.0016198819281540303,
+ "description": "post-H2 capacity-matched null: study labels permuted across peptide-strain groups (500 permutations, seed 20261231), M1 + pseudo-study target encoding with M1 fold alpha",
+ "n_permutations": 500,
+ "null_mean": -0.1909801327094289,
+ "null_q95": -0.1878211336587862,
+ "null_sd": 0.0018485991188058773,
  "observed_study_id_delta_mae": 0.2248781123795529,
- "p_empirical": 0.0196078431372549,
- "runtime_seconds": 38.4
+ "p_empirical": 0.001996007984031936,
+ "runtime_seconds": 263.8
 }

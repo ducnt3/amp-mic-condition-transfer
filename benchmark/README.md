@@ -16,7 +16,7 @@ The release contains frozen split assignments, baseline out-of-fold predictions,
 - `metadata.json` - population counts, model list, ranking summaries, Kendall tau, file SHA-256 hashes.
 - `folds/primary-group-folds.csv` - confirmatory-pool peptide--strain groups (`group_key`, `peptide_key`, `species`, `fold`); folds are balanced 5-fold group splits (seed 20261229). The 20% development partition is excluded from every confirmatory result.
 - `folds/dev-groups.csv` - peptide--strain group keys in the development partition (seed 20261230).
-- `folds/study-disjoint-folds.csv` - study IDs (`study_id`, `fold`) for the 5-fold study-disjoint stress test (seed 20261229).
+- `folds/study-disjoint-folds.csv` - composite study IDs mapped to publication components (`study_id`, `publication_component`, `fold`) for the 5-fold study-disjoint stress test (seed 20261229); components merge identifiers that share any PubMed token.
 - `baselines/primary-predictions.csv.gz` - out-of-fold predictions for M0, M1/M2 Ridge, M1/M2 HistGBM and M1/M2 ESM-2 Ridge on the confirmatory pool, with group, peptide key, species, target `y` (log2 uM MIC), condition fields, primary fold and study fold.
 - `baselines/study-disjoint-predictions.csv.gz` - out-of-fold Ridge and ESM-2 predictions on the study-disjoint split.
 - `protocol.md` - metric definitions, model specifications and evaluation rules.
@@ -31,7 +31,9 @@ The release contains frozen split assignments, baseline out-of-fold predictions,
 | Confirmatory-pool peptide--strain groups | 68,884 |
 | Confirmatory-pool peptides | 14,880 |
 | Confirmatory-pool species | 692 |
-| Studies in study-disjoint split | 4,094 |
+| Composite study IDs in study-disjoint split | 4,094 |
+| Publication components in study-disjoint split | 3,791 |
+| Components merging composite identifiers | 122 (8,740 rows) |
 
 ## Baseline summarization
 

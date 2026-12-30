@@ -86,7 +86,7 @@ def context(macro: str) -> dict:
         return {"split": "confirmatory pool, primary split; noise variance from full-set same-condition pair differences", "model": "none (noise-ceiling derivation)", "subset": "evaluable contrast pairs / same-condition pairs",
                 "pooled_or_per_cell": "per pair", "confirmatory_or_exploratory": "post-H2 noise-ceiling analysis", "adjusted": "unadjusted"}
     if macro.startswith("SidNull"):
-        return {"split": "primary 5-fold group split; study labels permuted across groups", "model": "M1 + pseudo-study target encoding", "subset": "confirmatory pool, 50 permutations",
+        return {"split": "primary 5-fold group split; study labels permuted across groups", "model": "M1 + pseudo-study target encoding", "subset": "confirmatory pool, permutation null",
                 "pooled_or_per_cell": "pooled", "confirmatory_or_exploratory": "post-H2 capacity-matched null", "adjusted": "unadjusted"}
     if macro.startswith("Qmap"):
         return {"split": "QMAP predefined homology-aware splits (5 splits; split 0 matched subset)", "model": "Ridge on frozen ESM-2 (8M) embeddings", "subset": "QMAP E. coli canonical L-aa free-termini benchmark",
@@ -103,8 +103,27 @@ def context(macro: str) -> dict:
     if macro.startswith("Filt"):
         return {"split": "primary 5-fold split, standard-condition filtered subset", "model": "full-trained or retrained Ridge/ESM-2/HistGBM as named", "subset": "medium mhb/camhb, cfu 1e5-1e6, no salt, pH missing",
                 "pooled_or_per_cell": "pooled / per pair", "confirmatory_or_exploratory": "post-H2 benchmark rescore (exploratory)", "adjusted": "unadjusted"}
+    if macro.startswith(("Diff", "PoolDiff")):
+        return {"split": "frozen snapshot / confirmatory pool, paired cluster bootstrap", "model": "none (descriptive)",
+                "subset": "condition-contrast minus no-detected-contrast pairs", "pooled_or_per_cell": "per pair difference",
+                "confirmatory_or_exploratory": "post-H2 descriptive comparison", "adjusted": "unadjusted"}
+    if macro.startswith("Dedup"):
+        return {"split": "frozen snapshot, exact-duplicate retention sensitivity", "model": "none (descriptive)",
+                "subset": "exact-point rows with duplicates retained", "pooled_or_per_cell": "per pair",
+                "confirmatory_or_exploratory": "post-H2 sensitivity", "adjusted": "unadjusted"}
+    if macro.startswith("Bat"):
+        return {"split": "BATTLE-AMP matched strain rows", "model": "frozen BATTLE-AMP predictors",
+                "subset": "matched exact-point rows", "pooled_or_per_cell": "pooled / per pair",
+                "confirmatory_or_exploratory": "post-H2 published-predictor audit", "adjusted": "unadjusted"}
+    if macro.startswith("Mix"):
+        return {"split": "primary 5-fold group split, mixed model", "model": "MixedLM (ML) study + group-within-study random intercepts",
+                "subset": "confirmatory pool", "pooled_or_per_cell": "pooled / per pair",
+                "confirmatory_or_exploratory": "post-H2 exploratory experiment", "adjusted": "unadjusted"}
+    if macro.startswith("Bench"):
+        return {"split": "frozen benchmark package", "model": "none", "subset": "confirmatory pool",
+                "pooled_or_per_cell": "package metadata", "confirmatory_or_exploratory": "post-H2 release metadata", "adjusted": "unadjusted"}
     if macro.startswith(("Same", "PoolSame")):
-        return {"split": "frozen snapshot / confirmatory pool, post-H2 same-condition control", "model": "none (descriptive)",
+        return {"split": "frozen snapshot / confirmatory pool, post-H2 no-detected-contrast control", "model": "none (descriptive)",
                 "subset": "within-group pairs with identical recorded condition fields", "pooled_or_per_cell": "per pair", "confirmatory_or_exploratory": "post-H2 descriptive control (not preregistered)", "adjusted": "unadjusted"}
     if macro.startswith(("CovMin", "Sub")):
         return {"split": "primary 5-fold peptide-strain GroupKFold (seed 20261229)", "model": "Ridge (medium+cfu only or full M2)",

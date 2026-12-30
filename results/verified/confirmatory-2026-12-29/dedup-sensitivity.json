@@ -18,6 +18,18 @@
    "median_abs_log2": 1.0,
    "n_pairs": 6831
   },
+  "contrast_minus_no_detected_contrast": {
+   "ge1_diff_ci95": [
+    -0.06157904154916135,
+    -0.02788158718873036
+   ],
+   "ge2_diff_ci95": [
+    -0.02957430551558557,
+    0.008119181827067706
+   ],
+   "observed_ge1_diff": -0.04506181809117793,
+   "observed_ge2_diff": -0.01132237563706362
+  },
   "n_exact_rows": 96604,
   "n_groups": 86105,
   "no_detected_contrast": {
@@ -34,6 +46,18 @@
    "median_abs_log2": 1.0114956388378293,
    "n_pairs": 7775
   },
+  "contrast_minus_no_detected_contrast": {
+   "ge1_diff_ci95": [
+    0.008299476355542294,
+    0.04685796135541867
+   ],
+   "ge2_diff_ci95": [
+    0.005102915967056825,
+    0.04727259451479619
+   ],
+   "observed_ge1_diff": 0.026682505080507513,
+   "observed_ge2_diff": 0.026258058481590463
+  },
   "n_exact_rows": 98148,
   "n_groups": 86105,
   "no_detected_contrast": {
@@ -45,5 +69,5 @@
  },
  "description": "post-freeze sensitivity retaining exact-duplicate rows (dedupe disabled in parser; exploratory, not preregistered)",
  "rows_dropped_exact_duplicate": 2425,
- "runtime_seconds": 17.3
+ "runtime_seconds": 22.6
 }
