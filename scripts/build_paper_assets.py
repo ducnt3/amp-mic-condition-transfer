@@ -77,6 +77,8 @@ def main() -> int:
     benchpkg = json.loads((CONF / "benchmark-package.json").read_text())
     dedup = json.loads((CONF / "dedup-sensitivity.json").read_text())
     sdclean = json.loads((CONF / "study-disjoint-clean-sensitivity.json").read_text())
+    film = json.loads((CONF / "film-models-metrics.json").read_text())
+    filmperm = json.loads((CONF / "film-models-permuted-condition.json").read_text())
 
     SRC_P, SRC_S, SRC_A = CONF / "primary-metrics.json", CONF / "secondary-split-metrics.json", CONF / "secondary-analyses.json"
     SRC_K, SRC_G, SRC_R = DESIGN / "kill-test-results.json", DESIGN / "g3-artifacts.json", DESIGN / "parsed-row-summary.json"
@@ -93,6 +95,8 @@ def main() -> int:
     SRC_BP = CONF / "benchmark-package.json"
     SRC_DD = CONF / "dedup-sensitivity.json"
     SRC_SDC = CONF / "study-disjoint-clean-sensitivity.json"
+    SRC_FILM = CONF / "film-models-metrics.json"
+    SRC_FILMP = CONF / "film-models-permuted-condition.json"
     POP_P = "primary confirmatory split, 77,278 out-of-fold exact-point rows"
     POP_S = "secondary confirmatory split (peptide key), 77,278 out-of-fold exact-point rows"
     POP_H1 = "full snapshot, 96,604 exact-point rows"
@@ -311,6 +315,18 @@ def main() -> int:
     put("MixOOFConc", mixed["oof_fixed_effects"]["concordance"], "{:.3f}", SRC_MX, "oof_fixed_effects.concordance", "primary pool, 5-fold out-of-fold mixed fixed effects")
     put("MixOOFEval", mixed["oof_fixed_effects"]["n_evaluable"], "{:,}", SRC_MX, "oof_fixed_effects.n_evaluable", "primary pool, 5-fold out-of-fold mixed fixed effects")
     put("MixDelta", mixed["M1"]["mae_fixed"] - mixed["M2"]["mae_fixed"], "{:.4f}", SRC_MX, "derived: M1.mae_fixed - M2.mae_fixed", "primary pool, mixed model")
+    put("FilmMoneMAE", film["M1_film_mae"], "{:.3f}", SRC_FILM, "M1_film_mae", "primary split, FiLM probe")
+    put("FilmMtwoMAE", film["M2_film_mae"], "{:.3f}", SRC_FILM, "M2_film_mae", "primary split, FiLM probe")
+    put("FilmDelta", film["delta_mae_M1_minus_M2"], "{:.4f}", SRC_FILM, "delta_mae_M1_minus_M2", "primary split, FiLM probe")
+    put("FilmDeltaLo", film["bootstrap"]["delta_mae"]["ci_lo"], "{:.4f}", SRC_FILM, "bootstrap.delta_mae.ci_lo", "primary split, FiLM probe")
+    put("FilmDeltaHi", film["bootstrap"]["delta_mae"]["ci_hi"], "{:.4f}", SRC_FILM, "bootstrap.delta_mae.ci_hi", "primary split, FiLM probe")
+    put("FilmConc", film["M2_film_concordance"], "{:.3f}", SRC_FILM, "M2_film_concordance", "primary split, FiLM probe")
+    put("FilmConcLo", film["bootstrap"]["M2_concordance"]["ci_lo"], "{:.3f}", SRC_FILM, "bootstrap.M2_concordance.ci_lo", "primary split, FiLM probe")
+    put("FilmConcHi", film["bootstrap"]["M2_concordance"]["ci_hi"], "{:.3f}", SRC_FILM, "bootstrap.M2_concordance.ci_hi", "primary split, FiLM probe")
+    put("FilmPctThr", 100 * film["delta_mae_M1_minus_M2"] / 0.10, "{:.1f}", SRC_FILM, "derived: 100*delta/0.10", "primary split, FiLM probe")
+    put("FilmPermMtwoMAE", filmperm["M2_film_mae"], "{:.3f}", SRC_FILMP, "M2_film_mae", "permuted-condition control, FiLM probe")
+    put("FilmPermDelta", filmperm["delta_mae_M1_minus_M2"], "{:.4f}", SRC_FILMP, "delta_mae_M1_minus_M2", "permuted-condition control, FiLM probe")
+    put("FilmPermConc", filmperm["M2_film_concordance"], "{:.3f}", SRC_FILMP, "M2_film_concordance", "permuted-condition control, FiLM probe")
     put("MixGroups", mixed["n_groups"], "{:,}", SRC_MX, "n_groups", "primary pool, mixed model")
     put("MixMultiStudyGroups", mixed["multi_study_groups"], "{:,}", SRC_MX, "multi_study_groups", "primary pool, mixed model")
     # BATTLE-AMP frozen published-predictor rescore
@@ -626,6 +642,8 @@ R3 standard-condition subset & \FiltRows\ rows, \FiltGroups\ groups & \FiltPairs
 R3 full-trained models on subset & Ridge \FiltDeltaRidge; ESM \FiltDeltaEsm; HistGBM \FiltDeltaHist & HistGBM concordance \FiltConcHist; ESM concordance \FiltConcEsm \\
 R3 retrained on subset & Ridge $\Delta$MAE \FiltRetrainRidgeDelta; ESM \FiltRetrainEsmDelta & concordance Ridge \FiltRetrainRidgeConc; ESM \FiltRetrainEsmConc \\
 Mixed model (ML), M1 / M2 fixed & \MixMoneMAE\ / \MixMtwoMAE & LRT \MixLR; group variance \MixGroupVar; OOF concordance \MixOOFConc \\
+FiLM condition probe, M1 / M2 & \FilmMoneMAE\ / \FilmMtwoMAE & $\Delta$MAE \FilmDelta\ [\FilmDeltaLo, \FilmDeltaHi]; concordance \FilmConc\ [\FilmConcLo, \FilmConcHi] \\
+FiLM permuted-condition control & \FilmPermMtwoMAE & $\Delta$MAE \FilmPermDelta; concordance \FilmPermConc \\
 BATTLE-AMP frozen predictors, matched rows & \BatModels\ models; best \BatEcoliBestMAE\ / \BatSaureusBestMAE & median row MAE \BatEcoliRowMedMAE\ / \BatSaureusRowMedMAE; all tie concordance \\
 Benchmark package (\BenchRows\ rows) & $\tau$ R1--R2 \BenchTauRtwo; R1--R3 \BenchTauRthree & frozen folds, baseline predictions and metadata \\
 \bottomrule

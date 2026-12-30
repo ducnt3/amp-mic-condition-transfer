@@ -1,0 +1,63 @@
+{
+ "M1_film_mae": 1.2973834269638345,
+ "M2_film_concordance": 0.6746427024686011,
+ "M2_film_mae": 1.2311550412493917,
+ "M2_film_n_evaluable": 4618,
+ "architecture": "base MLP on ESM-2 embedding + descriptor/species/train-only strain encoding; condition branch modulates hidden units via FiLM (gamma, beta) plus direct condition branch",
+ "batch_size": 512,
+ "bootstrap": {
+  "M2_concordance": {
+   "ci_hi": 0.6935344731507124,
+   "ci_lo": 0.6561692523861019,
+   "n_draws": 2000,
+   "n_evaluable": 4618,
+   "n_obs_tied": 703,
+   "n_pred_tied_among_evaluable": 331,
+   "observed": 0.6746427024686011,
+   "p_one_sided": 0.0004997501249375312
+  },
+  "delta_mae": {
+   "ci_hi": 0.07290050121074762,
+   "ci_lo": 0.060289413429311836,
+   "n_draws": 2000,
+   "observed": 0.06622838571444278,
+   "p_one_sided": 0.0004997501249375312
+  }
+ },
+ "delta_mae_M1_minus_M2": 0.06622838571444278,
+ "description": "post-freeze interaction-capable condition model: FiLM-conditioned neural probe on frozen ESM-2 8M embeddings with explicit condition scale/shift modulation; exploratory, not preregistered",
+ "epochs": 35,
+ "folds": [
+  {
+   "blind_train_mse_scaled": 0.27827349305152893,
+   "cond_train_mse_scaled": 0.22645199298858643,
+   "fold": 0
+  },
+  {
+   "blind_train_mse_scaled": 0.2796030640602112,
+   "cond_train_mse_scaled": 0.22938986122608185,
+   "fold": 1
+  },
+  {
+   "blind_train_mse_scaled": 0.2745653986930847,
+   "cond_train_mse_scaled": 0.22829405963420868,
+   "fold": 2
+  },
+  {
+   "blind_train_mse_scaled": 0.2720683515071869,
+   "cond_train_mse_scaled": 0.2301117479801178,
+   "fold": 3
+  },
+  {
+   "blind_train_mse_scaled": 0.2736815810203552,
+   "cond_train_mse_scaled": 0.22831590473651886,
+   "fold": 4
+  }
+ ],
+ "hidden": 128,
+ "n_folds": 5,
+ "n_groups": 68884,
+ "n_rows": 77278,
+ "runtime_seconds": 48.2,
+ "threads": 4
+}
