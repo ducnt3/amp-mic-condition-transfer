@@ -345,6 +345,7 @@ def main() -> int:
     put("FilmPermMtwoMAE", filmperm["M2_film_mae"], "{:.3f}", SRC_FILMP, "M2_film_mae", "permuted-condition control, FiLM probe")
     put("FilmPermDelta", filmperm["delta_mae_M1_minus_M2"], "{:.4f}", SRC_FILMP, "delta_mae_M1_minus_M2", "permuted-condition control, FiLM probe")
     put("FilmPermConc", filmperm["M2_film_concordance"], "{:.3f}", SRC_FILMP, "M2_film_concordance", "permuted-condition control, FiLM probe")
+    put("FilmNetDelta", film["delta_mae_M1_minus_M2"] - filmperm["delta_mae_M1_minus_M2"], "{:.4f}", SRC_FILMP, "derived: film delta - permuted-condition delta", "FiLM probe net of permuted-condition control")
     put("MixGroups", mixed["n_groups"], "{:,}", SRC_MX, "n_groups", "primary pool, mixed model")
     put("MixMultiStudyGroups", mixed["multi_study_groups"], "{:,}", SRC_MX, "multi_study_groups", "primary pool, mixed model")
     # BATTLE-AMP frozen published-predictor rescore
