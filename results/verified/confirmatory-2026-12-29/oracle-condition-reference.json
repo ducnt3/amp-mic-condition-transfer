@@ -1,0 +1,8 @@
+{
+ "M1_oracle_mae": 1.6054344168318397,
+ "M2_oracle_mae": 1.5971921671890024,
+ "alpha": 10.0,
+ "delta_mae_M1_minus_M2": 0.008242249642837374,
+ "description": "in-sample linear oracle reference: Ridge M1/M2 fitted and evaluated on the full confirmatory pool (oracle uses all pool labels including target encoding; optimistic linear reference, not a formal ceiling for nonlinear models)",
+ "n_rows": 77278
+}

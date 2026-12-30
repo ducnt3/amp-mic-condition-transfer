@@ -1,0 +1,27 @@
+{
+ "confirmatory": {
+  "groups": 68884,
+  "multi_row_groups": 5208,
+  "peptides": 14880,
+  "rows": 77278,
+  "rows_in_multi_row_groups": 13602,
+  "species": 692
+ },
+ "description": "population counts for Table 1, all on exact-point rows; peptide and species counts can overlap between development and confirmatory partitions",
+ "development": {
+  "groups": 17221,
+  "multi_row_groups": 1278,
+  "peptides": 9205,
+  "rows": 19326,
+  "rows_in_multi_row_groups": 3383,
+  "species": 446
+ },
+ "full": {
+  "groups": 86105,
+  "multi_row_groups": 6486,
+  "peptides": 15459,
+  "rows": 96604,
+  "rows_in_multi_row_groups": 16985,
+  "species": 732
+ }
+}

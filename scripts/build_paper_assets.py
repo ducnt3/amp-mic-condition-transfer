@@ -80,6 +80,8 @@ def main() -> int:
     film = json.loads((CONF / "film-models-metrics.json").read_text())
     filmperm = json.loads((CONF / "film-models-permuted-condition.json").read_text())
     prov = json.loads((CONF / "study-provenance-audit.json").read_text())
+    oracle = json.loads((CONF / "oracle-condition-reference.json").read_text())
+    popaudit = json.loads((CONF / "population-table-audit.json").read_text())
 
     SRC_P, SRC_S, SRC_A = CONF / "primary-metrics.json", CONF / "secondary-split-metrics.json", CONF / "secondary-analyses.json"
     SRC_K, SRC_G, SRC_R = DESIGN / "kill-test-results.json", DESIGN / "g3-artifacts.json", DESIGN / "parsed-row-summary.json"
@@ -99,6 +101,8 @@ def main() -> int:
     SRC_FILM = CONF / "film-models-metrics.json"
     SRC_FILMP = CONF / "film-models-permuted-condition.json"
     SRC_PROV = CONF / "study-provenance-audit.json"
+    SRC_ORAC = CONF / "oracle-condition-reference.json"
+    SRC_POP = CONF / "population-table-audit.json"
     POP_P = "primary confirmatory split, 77,278 out-of-fold exact-point rows"
     POP_S = "secondary confirmatory split (peptide key), 77,278 out-of-fold exact-point rows"
     POP_H1 = "full snapshot, 96,604 exact-point rows"
@@ -288,6 +292,11 @@ def main() -> int:
     put("FiltRetrainRidgeConc", r3["retrained_descriptor_ridge_on_filtered"]["M2_concordance"], "{:.3f}", SRC_RS, "R3.retrained_descriptor_ridge.M2_concordance", "standard-condition filtered benchmark")
     put("FiltRetrainEsmDelta", r3["retrained_esm_ridge_on_filtered"]["delta_mae_blind_minus_aware"], "{:.4f}", SRC_RS, "R3.retrained_esm_ridge.delta", "standard-condition filtered benchmark")
     put("FiltRetrainEsmConc", r3["retrained_esm_ridge_on_filtered"]["M2_concordance"], "{:.3f}", SRC_RS, "R3.retrained_esm_ridge.M2_concordance", "standard-condition filtered benchmark")
+    for nm, key in (("RthreeMzero", "M0"), ("RthreeMoneHist", "M1_hist"), ("RthreeMtwoHist", "M2_hist"),
+                    ("RthreeMoneEsm", "M1_esm"), ("RthreeMtwoEsm", "M2_esm"),
+                    ("RthreeMoneRidge", "M1_ridge"), ("RthreeMtwoRidge", "M2_ridge")):
+        put(nm, r3["full_trained_models_on_filtered_subset"]["model_mae"][key], "{:.3f}", SRC_RS,
+            f"R3.full_trained_models_on_filtered_subset.model_mae.{key}", "standard-condition filtered benchmark")
     # noise-ceiling concordance
     put("NoiseSigma", nceil["sigma_same_log2"], "{:.2f}", SRC_NC, "sigma_same_log2", "same-condition replicate variability")
     put("NoiseCeil", nceil["ceiling_concordance"], "{:.3f}", SRC_NC, "ceiling_concordance", "sign-preservation noise ceiling")
@@ -317,6 +326,13 @@ def main() -> int:
     put("MixOOFConc", mixed["oof_fixed_effects"]["concordance"], "{:.3f}", SRC_MX, "oof_fixed_effects.concordance", "primary pool, 5-fold out-of-fold mixed fixed effects")
     put("MixOOFEval", mixed["oof_fixed_effects"]["n_evaluable"], "{:,}", SRC_MX, "oof_fixed_effects.n_evaluable", "primary pool, 5-fold out-of-fold mixed fixed effects")
     put("MixDelta", mixed["M1"]["mae_fixed"] - mixed["M2"]["mae_fixed"], "{:.4f}", SRC_MX, "derived: M1.mae_fixed - M2.mae_fixed", "primary pool, mixed model")
+    put("OracleMoneMAE", oracle["M1_oracle_mae"], "{:.3f}", SRC_ORAC, "M1_oracle_mae", "in-sample linear oracle reference")
+    put("OracleMtwoMAE", oracle["M2_oracle_mae"], "{:.3f}", SRC_ORAC, "M2_oracle_mae", "in-sample linear oracle reference")
+    put("OracleDelta", oracle["delta_mae_M1_minus_M2"], "{:.4f}", SRC_ORAC, "delta_mae_M1_minus_M2", "in-sample linear oracle reference")
+    put("ExactPeptidesAll", popaudit["full"]["peptides"], "{:,}", SRC_POP, "full.peptides", "Table 1 exact-point population")
+    put("DevPeptides", popaudit["development"]["peptides"], "{:,}", SRC_POP, "development.peptides", "Table 1 exact-point population")
+    put("DevSpecies", popaudit["development"]["species"], "{:,}", SRC_POP, "development.species", "Table 1 exact-point population")
+    put("ExactMultiRows", popaudit["full"]["rows_in_multi_row_groups"], "{:,}", SRC_POP, "full.rows_in_multi_row_groups", "Table 1 exact-point population")
     put("FilmMoneMAE", film["M1_film_mae"], "{:.3f}", SRC_FILM, "M1_film_mae", "primary split, FiLM probe")
     put("FilmMtwoMAE", film["M2_film_mae"], "{:.3f}", SRC_FILM, "M2_film_mae", "primary split, FiLM probe")
     put("FilmDelta", film["delta_mae_M1_minus_M2"], "{:.4f}", SRC_FILM, "delta_mae_M1_minus_M2", "primary split, FiLM probe")
@@ -580,10 +596,10 @@ def main() -> int:
 \midrule
 Exact-point rows (in $\mu$M) & \ExactRows & \DevRows & \PoolRows \\
 Peptide--strain groups & \GroupsAll & \DevGroups & \PoolGroups \\
-Peptides & \PeptideKeysAll & -- & \PoolPeptides \\
-Species & \SpeciesAll & -- & \PoolSpecies \\
+Peptides & \ExactPeptidesAll & \DevPeptides & \PoolPeptides \\
+Species & \SpeciesAll & \DevSpecies & \PoolSpecies \\
 Groups with $\geq 2$ exact rows & \GroupsGeTwoExact & \DevMultiGroups & \PoolMultiGroups \\
-\quad rows in those groups & -- & \DevMultiRows & \PoolMultiRows \\
+\quad rows in those groups & \ExactMultiRows & \DevMultiRows & \PoolMultiRows \\
 Exact-point contrast pairs & \PairsAll & \DevPairs & \PoolPairs \\
 \quad evaluable (observed non-tied) & -- & \DevPairsEval & \PoolPairsEval \\
 \bottomrule
